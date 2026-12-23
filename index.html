@@ -648,7 +648,7 @@ footer>p{margin:25px 0;font-size:clamp(16px,1.4vw,25px);line-height:1.65}
 <div class="cinema reveal" id="films">
 <div class="projector">
 <div class="screen">
-<video id="movie" preload="metadata" playsinline poster="assets/boxing.webp" src="assets/boxing.mp4"></video>
+<video id="movie" preload="none" playsinline poster="assets/boxing.webp" src="assets/boxing.mp4"></video>
 <button id="project" data-zh="播放短片" data-en="Play short film"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M10 5Q10 3 12 4L32 17Q34 18 32 19L12 32Q10 33 10 31Z" fill="currentColor"/></svg></button>
 </div>
 <div class="mixer">
@@ -658,9 +658,9 @@ footer>p{margin:25px 0;font-size:clamp(16px,1.4vw,25px);line-height:1.65}
 <div class="program">
 <div class="marquee"><h3><span lang="zh-CN">小小放映厅</span><span lang="en">Mini cinema</span></h3><i aria-hidden="true">3 FILMS</i></div>
 <div class="strip">
-<button data-clip="boxing" aria-pressed="true"><span class="still"><img alt=""><small>0:11</small></span><span><b>01　<span lang="zh-CN">拳击</span><span lang="en">Boxing</span></b><span lang="zh-CN">下一拳，跟上节奏</span><span lang="en">Finding the rhythm</span></span></button>
-<button data-clip="guitar" aria-pressed="false"><span class="still"><img alt="" src="assets/guitar.webp"><small>0:22</small></span><span><b>02　<span lang="zh-CN">吉他</span><span lang="en">Guitar</span></b><span lang="zh-CN">弹一小段，听听看</span><span lang="en">A few bars to listen to</span></span></button>
-<button data-clip="swim" aria-pressed="false"><span class="still"><img alt="" src="assets/swim.webp"><small>0:12</small></span><span><b>03　<span lang="zh-CN">浮潜</span><span lang="en">Snorkelling</span></b><span lang="zh-CN">把镜头放到海面以下</span><span lang="en">Below the surface</span></span></button>
+<button data-clip="boxing" data-mobile="assets/boxingmobile.mp4" aria-pressed="true"><span class="still"><img loading="lazy" alt=""><small>0:11</small></span><span><b>01　<span lang="zh-CN">拳击</span><span lang="en">Boxing</span></b><span lang="zh-CN">下一拳，跟上节奏</span><span lang="en">Finding the rhythm</span></span></button>
+<button data-clip="guitar" data-mobile="assets/guitarmobile.mp4" aria-pressed="false"><span class="still"><img loading="lazy" alt="" src="assets/guitar.webp"><small>0:22</small></span><span><b>02　<span lang="zh-CN">吉他</span><span lang="en">Guitar</span></b><span lang="zh-CN">弹一小段，听听看</span><span lang="en">A few bars to listen to</span></span></button>
+<button data-clip="swim" data-mobile="assets/swimmobile.mp4" aria-pressed="false"><span class="still"><img loading="lazy" alt="" src="assets/swim.webp"><small>0:12</small></span><span><b>03　<span lang="zh-CN">浮潜</span><span lang="en">Snorkelling</span></b><span lang="zh-CN">把镜头放到海面以下</span><span lang="en">Below the surface</span></span></button>
 </div></div></div></section>
 <section id="photos" class="chapter">
 <div class="kicker">PHOTO ALBUM　/　<span lang="zh-CN">工作之外</span><span lang="en">Beyond work</span></div>
@@ -700,7 +700,12 @@ for(const el of docs.querySelectorAll('[src],[href]')){
 }
 const pdf=[$('.cv').href,docs.querySelector('a').href]
 const film=$('video'), choices=all('[data-clip]')
+const compact=matchMedia('(max-width: 800px)').matches||navigator.connection?.saveData
 const clips=[film.src,...Array.from(docs.querySelectorAll('video'),e=>e.src)]
+if(compact&&choices.every(btn=>btn.dataset.mobile)){
+ choices.forEach((btn,i)=>clips[i]=btn.dataset.mobile)
+ film.src=clips[0]
+}
 choices[0].querySelector('img').src=film.poster
 let en=0,clipIndex=0
 const tr=(a,b)=>en?b:a
