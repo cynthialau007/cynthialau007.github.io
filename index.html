@@ -519,6 +519,7 @@ footer>p{margin:25px 0;font-size:clamp(16px,1.4vw,25px);line-height:1.65}
 
 /* Keep tap-to-play and network buffering visibly distinct. */
 #skyTip{position:absolute;top:max(24px,5vh);right:calc(var(--pad) + 58px);height:48px;display:flex;flex-direction:column;justify-content:center;align-items:end;color:var(--paper);font-weight:650;font-size:13px;line-height:1.45;pointer-events:none}
+#night #skyTip{pointer-events:auto;cursor:pointer}
 #night #skyTip span[lang]{display:block!important}
 #skyTip span[lang=en]{font-size:11px;color:var(--yellow)}
 #listen[aria-busy=true]{border-style:dashed;color:var(--yellow)}
@@ -810,6 +811,7 @@ function playMedia(media,automatic=false){
  if(media.error)media.load()
  media.play().catch(err=>{
   if(err.name==='AbortError')return
+  if(media===score&&(leaving||sky.hidden||!score.paused))return
   busy(media,false)
   if(automatic&&err.name==='NotAllowedError'){
    tip.hidden=false
@@ -831,10 +833,14 @@ score.volume=.75
 for(const [media,button] of [[song,record],[score,listen]]){
  button.onclick=()=>{
   if(media===score&&leaving)return
+  if(media===score)score.autoplay=false
   if(media.paused)playMedia(media)
   else media.pause()
  }
- media.onplaying=()=>setPressed(button,!media.paused)
+ media.onplaying=()=>{
+  if(media===score)tip.hidden=true
+  setPressed(button,!media.paused)
+ }
  media.onpause=media.onwaiting=media.onerror=()=>setPressed(button,false)
 }
 function fadeScore(){
@@ -946,11 +952,14 @@ function showSky(){
  score.currentTime=0
  scrollTo({top:0,behavior:'instant'})
  leaving=false;sky.hidden=false;root.classList.add('opening')
+ score.preload='auto'
+ score.autoplay=true
  playMedia(score,true)
  for(const el of all('header,main,footer,.skip'))el.inert=true
  enter.focus({preventScroll:true})
  origin=performance.now();resizeSky();skyFrame(origin)
  const word='Cynthialau'
+ if(motion.matches){$('#alias').textContent=word;return}
  let step=0
  const scramble=setInterval(()=>{
   step++
@@ -960,12 +969,13 @@ function showSky(){
 }
 function leave(e){
  if(leaving||sky.hidden)return
+ score.autoplay=false
+ score.preload='none'
  leaving=true;tip.hidden=true;origin=performance.now();fadeScore()
  pointer=[e.clientX||innerWidth/2,e.clientY||innerHeight/2]
  const sun=$('.sun').getBoundingClientRect(),planet=$('#planet')
  planet.style.cssText='width:'+sun.width+'px;left:'+sun.left+'px;top:'+sun.top+'px'
  sky.classList.add('dawn')
- try{sessionStorage.setItem('liu-entered','1')}catch{}
  setTimeout(()=>{
   score.pause()
   if(score.dataset.mp3)score.load()
@@ -985,9 +995,13 @@ sky.addEventListener('touchmove',leave,{passive:true})
 sky.onkeydown=e=>{if(['ArrowDown','PageDown','Escape'].includes(e.key)){e.preventDefault();leave(e)}}
 addEventListener('resize',()=>{if(!sky.hidden)resizeSky()})
 $('#replay').onclick=showSky
-let entered=false
-try{entered=sessionStorage.getItem('liu-entered')}catch{}
-if(!entered&&!location.hash&&!motion.matches)showSky()
+function retrySkyMusic(){
+ if(score.autoplay&&score.paused&&!sky.hidden&&!leaving&&!document.hidden)playMedia(score,true)
+}
+document.addEventListener('WeixinJSBridgeReady',retrySkyMusic)
+document.addEventListener('visibilitychange',retrySkyMusic)
+tip.onclick=()=>listen.click()
+if(!location.hash)showSky()
 addEventListener('pagehide',()=>{score.pause();song.pause();film.pause()})
 
 const groups=[[14,20,24,0,17,28,2,19,18,4,1,26,3,8,29,5,6,22,10,11,7,12,9,15,13,16],
