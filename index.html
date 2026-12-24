@@ -123,8 +123,8 @@ video{width:100%;height:100%;object-fit:contain}
 footer{padding-bottom:40px}.kicker a{margin-left:auto;padding:10px 0}
 footer h2{font-size:clamp(84px,13vw,226px)}
 .contact{margin:40px 0 100px;gap:32px;flex-wrap:wrap}
-.contact a:first-child{font-size:clamp(21px,3.4vw,64px);font-weight:700;letter-spacing:-.05em;gap:12px;border-bottom:3px solid}
-.contact a:first-child svg{width:.9em;rotate:-45deg}.sign{padding-top:32px;border-top:2px solid;justify-content:space-between;gap:16px;font-weight:650}
+.contact>a:first-child{font-size:clamp(21px,3.4vw,64px);font-weight:700;letter-spacing:-.05em;gap:12px;border-bottom:3px solid}
+.contact>a:first-child svg{width:.9em;rotate:-45deg}.sign{padding-top:32px;border-top:2px solid;justify-content:space-between;gap:16px;font-weight:650}
 .js .reveal{transform:translateY(22px);opacity:0;transition:opacity .52s,transform .52s var(--ease)}
 .js .reveal.in{transform:none;opacity:1}
 @media(min-width:1660px){.poster{min-height:840px}.index a{padding-inline:55px}.spread,.reel{gap:130px}}
@@ -176,7 +176,7 @@ footer h2{font-size:clamp(84px,13vw,226px)}
  .labtop{font-size:20px}
  .modes button{padding:10px 12px}.result{padding:15px}
  .photos{max-width:420px;width:96%;margin:auto}
- .contact{margin:22px 0 60px}.contact a:first-child{font-size:7vw}
+ .contact{margin:22px 0 60px}.contact>a:first-child{font-size:7vw}
  .sign{font-size:13px}.sign b{font-size:22px}.sign>span{text-align:right}
 }
 @media(max-width:410px){
@@ -454,7 +454,7 @@ footer>p{margin:25px 0;font-size:clamp(16px,1.4vw,25px);line-height:1.65}
  #filters button,dialog .controls button{padding:7px 10px;font-size:13px}
  #carousel{height:min(82vw,460px);margin-block:12px}
  .contact,.sign{gap:14px}.sign{flex-wrap:wrap}
- .contact a:first-child{font-size:6vw}
+ .contact>a:first-child{font-size:6vw}
  #replay{order:3}
  .modes button{flex:1}
 }
@@ -519,6 +519,7 @@ footer>p{margin:25px 0;font-size:clamp(16px,1.4vw,25px);line-height:1.65}
 
 /* Keep tap-to-play and network buffering visibly distinct. */
 #skyTip{position:absolute;top:max(24px,5vh);right:calc(var(--pad) + 58px);height:48px;display:flex;flex-direction:column;justify-content:center;align-items:end;color:var(--paper);font-weight:650;font-size:13px;line-height:1.45;pointer-events:none}
+#night #listen,#night #skyTip{z-index:2}
 #night #skyTip{pointer-events:auto;cursor:pointer}
 #night #skyTip span[lang]{display:block!important}
 #skyTip span[lang=en]{font-size:11px;color:var(--yellow)}
@@ -530,6 +531,14 @@ footer>p{margin:25px 0;font-size:clamp(16px,1.4vw,25px);line-height:1.65}
 .mixer .buffer{margin-right:auto;color:var(--yellow)}
 @media(max-width:760px){#skyTip{height:44px;top:max(18px,env(safe-area-inset-top));right:calc(var(--pad) + 52px)}}
 @media(max-height:450px){#skyTip{display:none}}
+
+.cv{position:relative}
+.cv .pill svg{rotate:90deg}
+.cv .pill[aria-expanded=true] svg{rotate:-90deg}
+.cv-options{position:absolute;z-index:8;top:calc(100% + 9px);width:max-content;max-width:calc(100vw - 20px);padding:5px;border:2px solid var(--blue);border-radius:18px;background:var(--paper);color:var(--blue);box-shadow:0 5px 0 var(--blue)}
+.cv-options.above{top:auto;bottom:calc(100% + 12px)}
+.cv-options a{display:flex;align-items:center;min-height:46px;padding:10px 12px;font-size:clamp(13px,1.1vw,16px);font-weight:700;line-height:1.4;border-radius:11px}
+.cv-options a:hover,.cv-options a:focus-visible{background:var(--yellow);outline-offset:-3px}
 </style>
 </head>
 <body>
@@ -544,11 +553,12 @@ footer>p{margin:25px 0;font-size:clamp(16px,1.4vw,25px);line-height:1.65}
 <strong><span lang="zh-CN">刘丰玮</span><span lang="en">Fengwei Liu</span></strong>
 <span id="focus"><b><span lang="zh-CN">城市治理</span><span lang="en">Urban governance</span></b><b><span lang="zh-CN">双语沟通</span><span lang="en">Bilingual communication</span></b><b><span lang="zh-CN">AI 编程</span><span lang="en">Coding with AI</span></b></span>
 <small><span lang="zh-CN">点击进入，或向下滚动</span><span lang="en">Click or scroll to enter</span><i aria-hidden="true">↓</i></small>
+<small id="skyStart" hidden><span lang="zh-CN">点击星空播放音乐 · 点此或下滑进入</span><span lang="en">Click the sky for music · Click here or scroll to enter</span><i aria-hidden="true">↓</i></small>
 </button>
 <button id="listen" aria-pressed="false" aria-controls="score" aria-label="星空音乐 / Intro music · ICARUS · Tony Ann" title="ICARUS · Tony Ann">
 <svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M10 8 26 4v17.5a5.6 4.2 -18 1 1-3-3.5v-8l-10 2.5v12a5.6 4.2 -18 1 1-3-3.5Z"/></svg>
 </button>
-<div id="skyTip" hidden><span lang="zh-CN">点音符开启音乐</span><span lang="en">Tap the note for music</span></div>
+<button id="skyTip" hidden><span lang="zh-CN">点音符开启音乐</span><span lang="en">Tap the note for music</span></button>
 <div id="planet"></div>
 </div>
 <a class="skip" href="#go"><span lang="zh-CN">跳至工作能力</span><span lang="en">Skip to professional skills</span></a>
@@ -559,7 +569,7 @@ footer>p{margin:25px 0;font-size:clamp(16px,1.4vw,25px);line-height:1.65}
 </nav>
 <div class="tools">
 <button id="lang" data-zh="Switch to English" data-en="切换为中文"><span>中</span> / <span>EN</span></button>
-<a class="pill cv" href="assets/cn.pdf" download="刘丰玮-公开简历.pdf"><span lang="zh-CN">下载简历</span><span lang="en">Download CV</span><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#arrow"/></svg></a>
+<div class="cv"><button class="pill" aria-expanded="false" aria-controls="cv-top"><span lang="zh-CN">下载简历</span><span lang="en">Download CV</span><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#arrow"/></svg></button></div>
 <button id="menu" aria-controls="nav" aria-expanded="false" data-zh="章节菜单" data-en="Chapters"><i></i><i></i></button>
 </div>
 </header>
@@ -697,12 +707,15 @@ footer>p{margin:25px 0;font-size:clamp(16px,1.4vw,25px);line-height:1.65}
 <div class="contact"><a href="mailto:cynthialau163@163.com">cynthialau163@163.com <svg viewBox="0 0 32 32" aria-hidden="true"><use href="#arrow"/></svg></a>
 <a class="pill" id="send" href="mailto:cynthialau163@163.com"><span lang="zh-CN">写邮件</span><span lang="en">Write an email</span><svg viewBox="0 0 32 32"><path fill="currentColor" d="M1 12 31 2 21 31 15 19 26 7 12 17Z"/></svg></a>
 <button id="copy" aria-live="polite"><span lang="zh-CN">复制邮箱</span><span lang="en">Copy email address</span></button>
-<a class="pill cv" href="#top"><span lang="zh-CN">下载简历</span><span lang="en">Download CV</span><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+<div class="cv"><button class="pill" aria-expanded="false" aria-controls="cv-bottom"><span lang="zh-CN">下载简历</span><span lang="en">Download CV</span><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#arrow"/></svg></button></div></div>
 <div class="sign"><b>Cynthialau</b><button id="replay">✳　<span lang="zh-CN">重看星空</span><span lang="en">Replay intro</span></button><span><span lang="zh-CN">过好当下，顺势而为。</span><span lang="en">Live in the moment. Go with the flow.</span></span></div></footer>
 <audio loop id="score" preload="none" src="assets/icarus.m4a" data-mp3="assets/icarus.mp3"></audio>
 <audio loop id="song" preload="none" src="assets/letter.m4a" data-mp3="assets/letter.mp3"></audio>
 <div id="media-error" role="status" hidden><span lang="zh-CN">播放失败，请再试一次。</span><span lang="en">Playback failed. Please try again.</span></div>
-<template id="docs"><a href="assets/en.pdf"></a><video src="assets/guitar.mp4"></video><video src="assets/swim.mp4"></video><img data-id="0" data-zh="凑近一点，瞳孔里藏着一小点光。" data-en="Look closely for the glint in the pupil." src="assets/photo00.webp"><img data-id="1" data-zh="几张小画，拼成一面故事墙。" data-en="A little wall of stories." src="assets/photo01.webp"><img data-id="2" data-zh="绿色的漩涡。" data-en="A swirl of green." src="assets/photo02.webp"><img data-id="3" data-zh="三杯，三种心情。" data-en="Three cups, three moods." src="assets/photo03.webp"><img data-id="4" data-zh="柠檬，给这杯绿加点酸。" data-en="A slice of lemon for a little zing." src="assets/photo04.webp"><img data-id="5" data-zh="奶泡上也要有点脆。" data-en="A little crunch on the foam." src="assets/photo05.webp"><img data-id="6" data-zh="今天，绿色打底。" data-en="A green start." src="assets/photo06.webp"><img data-id="7" data-zh="杯沿刚好托住一轮小太阳。" data-en="A little sun on the rim." src="assets/photo07.webp"><img data-id="8" data-zh="一只橘子，藏在杯子上。" data-en="An orange hiding on the cup." src="assets/photo08.webp"><img data-id="9" data-zh="一抹红，一杯绿。" data-en="A dash of red on green." src="assets/photo09.webp"><img data-id="10" data-zh="从杯底往上看，一层又一层。" data-en="Layer by layer." src="assets/photo10.webp"><img data-id="11" data-zh="一颗心，刚好铺满杯口。" data-en="A heart that fills the cup." src="assets/photo11.webp"><img data-id="12" data-zh="再来一颗，换只杯子。" data-en="Another heart, another cup." src="assets/photo12.webp"><img data-id="13" data-zh="杯里杯外，都开了花。" data-en="Flowers inside and out." src="assets/photo13.webp"><img data-id="14" data-zh="这杯咖啡有两只脚，还会笑。" data-en="Two little feet and a smile." src="assets/photo14.webp"><img data-id="15" data-zh="今天的奶泡有座小岛。" data-en="A tiny island of foam." src="assets/photo15.webp"><img data-id="16" data-zh="一小枝绿，浮在奶泡上。" data-en="A sprig of green floating on the foam." src="assets/photo16.webp"><img data-id="17" data-zh="今天这片叶子，长在咖啡里。" data-en="Today’s leaf grew in a coffee cup." src="assets/photo17.webp"><img data-id="18" data-zh="在草地上，晒足太阳。" data-en="A patch of grass and plenty of sun." src="assets/photo18.webp"><img data-id="19" data-zh="铅笔和纸，练习一抹唇色。" data-en="A pencil study in colour." src="assets/photo19.webp"><img data-id="20" data-zh="风衣一穿，奶酪先生准备出门办案。" data-en="Trench coat on. Mr Cheese is off to solve a case." src="assets/photo20.webp"><img data-id="22" data-zh="换个表情，再来一张。" data-en="One more with a wink." src="assets/photo22.webp"><img data-id="24" data-zh="海风把发型也带走了。" data-en="The sea breeze took care of the hair." src="assets/photo24.webp"><img data-id="26" data-zh="课表之外，还有一座城可以慢慢走。" data-en="Beyond the lecture halls, a whole city to explore on foot." src="assets/photo26.webp"><img data-id="28" data-zh="爱丁堡的风，吹过山坡。" data-en="A breezy hillside in Edinburgh." src="assets/photo28.webp"><img data-id="29" data-zh="走到树荫底下，停一会儿。" data-en="A pause in the shade." src="assets/photo29.webp"></template>
+<template id="docs"><div class="cv-options" hidden>
+<a href="assets/cn.pdf" download="刘丰玮-中文简历.pdf" hreflang="zh-CN">中文简历（Chinese Resume）</a>
+<a href="assets/en.pdf" download="Fengwei-Liu-English-Resume.pdf" hreflang="en">英文简历（English Resume）</a>
+</div><video src="assets/guitar.mp4"></video><video src="assets/swim.mp4"></video><img data-id="0" data-zh="凑近一点，瞳孔里藏着一小点光。" data-en="Look closely for the glint in the pupil." src="assets/photo00.webp"><img data-id="1" data-zh="几张小画，拼成一面故事墙。" data-en="A little wall of stories." src="assets/photo01.webp"><img data-id="2" data-zh="绿色的漩涡。" data-en="A swirl of green." src="assets/photo02.webp"><img data-id="3" data-zh="三杯，三种心情。" data-en="Three cups, three moods." src="assets/photo03.webp"><img data-id="4" data-zh="柠檬，给这杯绿加点酸。" data-en="A slice of lemon for a little zing." src="assets/photo04.webp"><img data-id="5" data-zh="奶泡上也要有点脆。" data-en="A little crunch on the foam." src="assets/photo05.webp"><img data-id="6" data-zh="今天，绿色打底。" data-en="A green start." src="assets/photo06.webp"><img data-id="7" data-zh="杯沿刚好托住一轮小太阳。" data-en="A little sun on the rim." src="assets/photo07.webp"><img data-id="8" data-zh="一只橘子，藏在杯子上。" data-en="An orange hiding on the cup." src="assets/photo08.webp"><img data-id="9" data-zh="一抹红，一杯绿。" data-en="A dash of red on green." src="assets/photo09.webp"><img data-id="10" data-zh="从杯底往上看，一层又一层。" data-en="Layer by layer." src="assets/photo10.webp"><img data-id="11" data-zh="一颗心，刚好铺满杯口。" data-en="A heart that fills the cup." src="assets/photo11.webp"><img data-id="12" data-zh="再来一颗，换只杯子。" data-en="Another heart, another cup." src="assets/photo12.webp"><img data-id="13" data-zh="杯里杯外，都开了花。" data-en="Flowers inside and out." src="assets/photo13.webp"><img data-id="14" data-zh="这杯咖啡有两只脚，还会笑。" data-en="Two little feet and a smile." src="assets/photo14.webp"><img data-id="15" data-zh="今天的奶泡有座小岛。" data-en="A tiny island of foam." src="assets/photo15.webp"><img data-id="16" data-zh="一小枝绿，浮在奶泡上。" data-en="A sprig of green floating on the foam." src="assets/photo16.webp"><img data-id="17" data-zh="今天这片叶子，长在咖啡里。" data-en="Today’s leaf grew in a coffee cup." src="assets/photo17.webp"><img data-id="18" data-zh="在草地上，晒足太阳。" data-en="A patch of grass and plenty of sun." src="assets/photo18.webp"><img data-id="19" data-zh="铅笔和纸，练习一抹唇色。" data-en="A pencil study in colour." src="assets/photo19.webp"><img data-id="20" data-zh="风衣一穿，奶酪先生准备出门办案。" data-en="Trench coat on. Mr Cheese is off to solve a case." src="assets/photo20.webp"><img data-id="22" data-zh="换个表情，再来一张。" data-en="One more with a wink." src="assets/photo22.webp"><img data-id="24" data-zh="海风把发型也带走了。" data-en="The sea breeze took care of the hair." src="assets/photo24.webp"><img data-id="26" data-zh="课表之外，还有一座城可以慢慢走。" data-en="Beyond the lecture halls, a whole city to explore on foot." src="assets/photo26.webp"><img data-id="28" data-zh="爱丁堡的风，吹过山坡。" data-en="A breezy hillside in Edinburgh." src="assets/photo28.webp"><img data-id="29" data-zh="走到树荫底下，停一会儿。" data-en="A pause in the shade." src="assets/photo29.webp"></template>
 <script>const $=q=>document.querySelector(q), all=q=>Array.from(document.querySelectorAll(q))
 const root=document.documentElement, header=$('header'),menu=$('#menu'),nav=$('nav')
 const motion=matchMedia('(prefers-reduced-motion: reduce)')
@@ -713,7 +726,40 @@ for(const el of docs.querySelectorAll('[src],[href]')){
  const url=el.getAttribute(key)
  if(url.startsWith('assets/'))el.setAttribute(key,new URL(url,document.baseURI).href)
 }
-const pdf=[$('.cv').href,docs.querySelector('a').href]
+// Both download controls offer the same two files, independent of page language.
+for(const box of all('.cv')){
+ const button=box.querySelector('button'),panel=docs.querySelector('.cv-options').cloneNode(true)
+ panel.id=button.getAttribute('aria-controls')
+ box.append(panel)
+ const links=Array.from(panel.children)
+ function position(){
+  if(panel.hidden)return
+  const b=button.getBoundingClientRect()
+  const left=Math.max(10,Math.min(b.right-panel.offsetWidth,document.documentElement.clientWidth-panel.offsetWidth-10))
+  panel.style.left=(left-box.getBoundingClientRect().left)+'px'
+  panel.classList.toggle('above',innerHeight-b.bottom<panel.offsetHeight+14&&b.top>panel.offsetHeight+14)
+ }
+ function expand(open){
+  panel.hidden=!open
+  button.setAttribute('aria-expanded',String(open))
+  if(open)position()
+ }
+ button.onclick=()=>expand(panel.hidden)
+ panel.onclick=()=>{expand(false);button.focus({preventScroll:true})}
+ box.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!panel.hidden){expand(false);button.focus()}
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+   e.preventDefault()
+   expand(true)
+   const i=links.indexOf(document.activeElement)
+   links[i<0?(e.key==='ArrowDown'?0:1):1-i].focus()
+  }
+ })
+ for(const evt of ['click','focusin'])document.addEventListener(evt,e=>{
+  if(!panel.hidden&&!box.contains(e.target))expand(false)
+ })
+ addEventListener('resize',position)
+}
 const film=$('video'), choices=all('[data-clip]')
 const compact=matchMedia('(max-width: 1024px), (pointer: coarse)').matches||navigator.connection?.saveData||navigator.connection?.downlink<6
 const clips=[film.src,...Array.from(docs.querySelectorAll('video'),e=>e.src)]
@@ -731,10 +777,6 @@ function language(){
  root.lang=en?'en':'zh-CN'
  document.title=en?'Fengwei Liu · Cynthialau | Policy research & applied AI':'刘丰玮 Cynthialau · 政策研究与 AI 实践'
  all('[data-zh]').forEach(el=>el.setAttribute('aria-label',el.dataset[en?'en':'zh']))
- all('.cv').forEach(el=>{
-   el.href=pdf[en]
-   el.download=en?'Fengwei-Liu-CV.pdf':'刘丰玮-公开简历.pdf'
- })
  caption()
 }
 language()
@@ -793,7 +835,14 @@ all('[data-mode]').forEach(btn=>btn.onclick=()=>{
 // Autoplay is requested only while the opening sky is visible.
 const song=$('#song'),score=$('#score'),record=$('#record'),listen=$('#listen')
 const project=$('#project'),errorNotice=$('#media-error')
-const tip=$('#skyTip')
+const tip=$('#skyTip'),skyStart=$('#skyStart')
+const desktopPointer=matchMedia('(pointer: fine)')
+function promptForMusic(blocked){
+ tip.hidden=!blocked
+ skyStart.hidden=!(blocked&&desktopPointer.matches)
+ skyStart.previousElementSibling.hidden=!skyStart.hidden
+}
+desktopPointer.addEventListener('change',()=>promptForMusic(!tip.hidden))
 const mediaButtons=new Map([[score,listen],[song,record],[film,$('.cinema')]])
 let errorTimer
 function busy(media,loading){
@@ -806,7 +855,7 @@ for(const [media] of mediaButtons){
 }
 function playMedia(media,automatic=false){
  errorNotice.hidden=true
- tip.hidden=true
+ promptForMusic(false)
  for(const other of mediaButtons.keys())if(other!==media)other.pause()
  if(media.error)media.load()
  media.play().catch(err=>{
@@ -814,7 +863,8 @@ function playMedia(media,automatic=false){
   if(media===score&&(leaving||sky.hidden||!score.paused))return
   busy(media,false)
   if(automatic&&err.name==='NotAllowedError'){
-   tip.hidden=false
+   if(media===score&&desktopPointer.matches)score.autoplay=false
+   promptForMusic(true)
    return
   }
   if(media.dataset.mp3&&!media.src.endsWith('.mp3')&&media.error){
@@ -838,7 +888,7 @@ for(const [media,button] of [[song,record],[score,listen]]){
   else media.pause()
  }
  media.onplaying=()=>{
-  if(media===score)tip.hidden=true
+  if(media===score)promptForMusic(false)
   setPressed(button,!media.paused)
  }
  media.onpause=media.onwaiting=media.onerror=()=>setPressed(button,false)
@@ -971,7 +1021,7 @@ function leave(e){
  if(leaving||sky.hidden)return
  score.autoplay=false
  score.preload='none'
- leaving=true;tip.hidden=true;origin=performance.now();fadeScore()
+ leaving=true;promptForMusic(false);origin=performance.now();fadeScore()
  pointer=[e.clientX||innerWidth/2,e.clientY||innerHeight/2]
  const sun=$('.sun').getBoundingClientRect(),planet=$('#planet')
  planet.style.cssText='width:'+sun.width+'px;left:'+sun.left+'px;top:'+sun.top+'px'
@@ -988,7 +1038,22 @@ function leave(e){
   if(e.type==='keydown'||(e.type==='click'&&e.detail===0))$('.brand').focus({preventScroll:true})
  },motion.matches?0:810)
 }
-enter.onclick=leave
+// Some desktop browsers release pending autoplay between pointerdown and click.
+// Keep the intent of this gesture even when the playing event hides the hint.
+let startOnClick=false
+enter.addEventListener('pointerdown',e=>{
+ startOnClick=e.button===0&&!skyStart.hidden&&!skyStart.contains(e.target)
+})
+enter.addEventListener('pointercancel',()=>{startOnClick=false})
+enter.onclick=e=>{
+ const start=startOnClick&&e.detail>0
+ startOnClick=false
+ if(start){
+  if(!leaving&&score.paused)playMedia(score)
+  return
+ }
+ leave(e)
+}
 sky.onpointermove=e=>pointer=[e.clientX,e.clientY]
 sky.addEventListener('wheel',leave,{passive:true})
 sky.addEventListener('touchmove',leave,{passive:true})
@@ -996,7 +1061,7 @@ sky.onkeydown=e=>{if(['ArrowDown','PageDown','Escape'].includes(e.key)){e.preven
 addEventListener('resize',()=>{if(!sky.hidden)resizeSky()})
 $('#replay').onclick=showSky
 function retrySkyMusic(){
- if(score.autoplay&&score.paused&&!sky.hidden&&!leaving&&!document.hidden)playMedia(score,true)
+ if((score.autoplay||!tip.hidden)&&score.paused&&!sky.hidden&&!leaving&&!document.hidden)playMedia(score,true)
 }
 document.addEventListener('WeixinJSBridgeReady',retrySkyMusic)
 document.addEventListener('visibilitychange',retrySkyMusic)
