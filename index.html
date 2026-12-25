@@ -57,7 +57,7 @@ html[lang=en] .lead{max-width:92%;margin-top:.6em}
 .sun,.portrait{position:absolute;aspect-ratio:1;left:1.5%;top:2%;width:98%;background:var(--red);border-radius:50%;transform:translate(var(--sx,0),var(--sy,0))}
 .portrait{left:2%;top:7%;width:94%;background:none;aspect-ratio:auto;border-radius:0;height:105%;transform:translate(var(--px,0),var(--py,0));transition:rotate .28s var(--ease);outline-offset:-16px}
 .portrait:hover{rotate:-1.4deg}.portrait img{position:absolute;top:0;left:0;width:100%;pointer-events:none}
-.portrait img+img{opacity:0;width:97%;left:3%}.portrait[aria-pressed=true] img:first-child{opacity:0}.portrait[aria-pressed=true] img+img{opacity:1}
+.portrait img+img{opacity:0;width:97%;left:3%}.portrait.smile-ready[aria-pressed=true] img:first-child{opacity:0}.portrait.smile-ready[aria-pressed=true] img+img{opacity:1}
 .rays,.stars{position:absolute;width:19%;height:auto;top:3%;left:1%}.stars{width:11%;color:var(--paper);top:10%;left:84%}
 .index{display:flex;background:var(--blue);color:var(--paper);padding:clamp(26px,2.3vw,48px) var(--pad);position:relative;z-index:3}
 .index a{display:flex;flex:1;gap:1.5vw;padding:0 3.2vw;align-items:flex-start;min-height:80px}
@@ -656,6 +656,14 @@ html[lang=en] #research h2{font-size:clamp(36px,3.93vw,64px)}
 </style>
 </head>
 <body>
+<audio loop id="score" preload="none" src="assets/icarus.m4a" data-mp3="assets/icarus.mp3"></audio>
+<script>
+if(!location.hash){
+ const openingTrack=document.getElementById('score')
+ if(!openingTrack.canPlayType('audio/mp4'))openingTrack.src=openingTrack.dataset.mp3
+ openingTrack.preload='auto'
+}
+</script>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <symbol id="arrow" viewBox="0 0 32 32"><path d="M2 16H29M17 4L29 16 17 28" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
 <symbol id="draw" viewBox="0 0 330 23"><path d="M4 17Q160 -5 325 13Q248 10 141 20" stroke="currentColor" stroke-width="5" fill="none" stroke-linecap="round" pathLength="1"/></symbol>
@@ -706,8 +714,8 @@ html[lang=en] #research h2{font-size:clamp(36px,3.93vw,64px)}
 <div class="art">
 <div class="sun"></div>
 <button class="portrait" data-zh="点一下，换个表情" data-en="Tap to change my expression" aria-pressed="false">
-<img src="assets/wink.webp" alt="刘丰玮 · Cynthialau" fetchpriority="high">
-<img src="assets/smile.webp" alt="">
+<img data-small="assets/winksmall.webp" data-medium="assets/winkmedium.webp" data-full="assets/wink.webp" alt="刘丰玮 · Cynthialau" fetchpriority="high">
+<img data-small="assets/smilesmall.webp" data-medium="assets/smilemedium.webp" data-full="assets/smile.webp" alt="">
 </button>
 <svg class="rays" viewBox="0 0 120 120" aria-hidden="true"><path d="m9 74 66 23M19 26l42 41M70 2l25 59" fill="none" stroke="currentColor" stroke-width="8"/></svg>
 <svg class="stars" viewBox="0 0 84 100" aria-hidden="true"><path d="M35 2v40M15 22h40M17 56v28M3 70h28M67 47v31M52 62h30" fill="none" stroke="currentColor" stroke-width="8"/></svg>
@@ -880,7 +888,7 @@ html[lang=en] #research h2{font-size:clamp(36px,3.93vw,64px)}
  </g>
  <g class="face"><g transform="rotate(4 292.5 315) translate(196 66) scale(.215)" stroke="none">
   <path fill="#fffef7" d="M462,35 384,46 296,79 225,125 157,192 96,280 46,406 32,482 29,564 43,639 69,683 85,730 100,743 103,822 111,834 122,838 134,833 140,819 182,952 224,1026 303,1103 382,1159 430,1178 497,1183 551,1169 613,1130 705,1047 740,1002 765,952 783,892 806,757 805,737 853,635 861,595 886,563 888,551 870,493 871,463 853,381 793,241 750,181 669,106 645,90 519,39Z"/>
-  <image width="900" height="1200" href="assets/profilehead.webp"/>
+  <image width="900" height="1200" data-head="assets/profilehead.webp"/>
  </g></g>
 </g>
 </svg><span class="pf-label"><span lang="zh-CN">点我庆祝！</span><span lang="en">Celebrate!</span></span></button><div class="pf-content"><h3><span lang="zh-CN">荣誉精选</span><span lang="en">Highlights</span><small>04</small></h3><div class="pf-cards"><article><time>2025</time><div><h4><span lang="zh-CN">研究生学术创新奖</span><span lang="en">Graduate Award for Academic Innovation</span></h4><p class="pf-meta"><span lang="zh-CN">对外经济贸易大学</span><span lang="en">University of International Business and Economics</span></p></div></article><article><time>2022 – 2024</time><div><h4><span lang="zh-CN">博士学业二等奖学金</span><span lang="en">Second-Class Doctoral Academic Scholarship</span></h4><p class="pf-meta"><span lang="zh-CN">对外经济贸易大学 · 连续三年获奖</span><span lang="en">University of International Business and Economics · Three consecutive years</span></p></div></article><article><time>2017</time><div><h4><span lang="zh-CN">英语演讲大赛第一名</span><span lang="en">First Place, English Public Speaking Contest</span></h4><p class="pf-meta"><span lang="zh-CN">湖南农业大学 · 校赛</span><span lang="en">Hunan Agricultural University · University round</span></p></div></article><article><time>2017</time><div><h4><span lang="zh-CN">第八届“外研社杯”英语演讲大赛</span><span lang="en">8th FLTRP Cup English Public Speaking Contest</span></h4><p class="pf-meta"><span lang="zh-CN">湖南省赛 · 团体三等奖、个人优胜奖</span><span lang="en">Hunan provincial round · Team third prize and individual merit award</span></p></div></article></div><details><summary><span><span lang="zh-CN">更多荣誉</span><span lang="en">More honors</span><small>07</small></span></summary><div class="pf-list"><article><time>2022</time><div><h4><span lang="zh-CN">中国政府发展优秀学员</span><span lang="en">Outstanding Participant, Chinese Government Development Program</span></h4><p class="pf-meta"><span lang="zh-CN">南开大学</span><span lang="en">Nankai University</span></p></div></article><article><time>2018</time><div><h4><span lang="zh-CN">优秀学生干部</span><span lang="en">Outstanding Student Leader</span></h4><p class="pf-meta"><span lang="zh-CN">湖南农业大学</span><span lang="en">Hunan Agricultural University</span></p></div></article><article><time>2017</time><div><h4><span lang="zh-CN">“正大杯”大学生双创营销大赛亚军</span><span lang="en">Runner-up, CP Cup Student Innovation and Entrepreneurship Marketing Competition</span></h4><p class="pf-meta"><span lang="zh-CN">湖南省赛</span><span lang="en">Hunan provincial competition</span></p></div></article><article><time>2017</time><div><h4><span lang="zh-CN">模拟法庭辩论赛团体三等奖</span><span lang="en">Team Third Prize, Moot Court Debate Competition</span></h4><p class="pf-meta"><span lang="zh-CN">湖南农业大学</span><span lang="en">Hunan Agricultural University</span></p></div></article><article><time>2017</time><div><h4><span lang="zh-CN">英语演讲大赛二等奖</span><span lang="en">Second Prize, English Speech Contest</span></h4><p class="pf-meta"><span lang="zh-CN">湖南农业大学公法学院</span><span lang="en">College of Public Administration and Law, Hunan Agricultural University</span></p></div></article><article><time>2016</time><div><h4><span lang="zh-CN">团学干部高级培训班优秀学员</span><span lang="en">Outstanding Participant, Advanced Training Program for Student and Youth League Leaders</span></h4><p class="pf-meta"><span lang="zh-CN">湖南农业大学</span><span lang="en">Hunan Agricultural University</span></p></div></article><article><time>2016</time><div><h4><span lang="zh-CN">优秀社会实践报告</span><span lang="en">Outstanding Social Practice Report</span></h4><p class="pf-meta"><span lang="zh-CN">湖南农业大学公法学院</span><span lang="en">College of Public Administration and Law, Hunan Agricultural University</span></p></div></article></div></details></div></div><div class="pf-links"><a href="#research">← <span lang="zh-CN">科研成果</span><span lang="en">Research</span></a><a href="#experience"><span lang="zh-CN">实践经历</span><span lang="en">Experience</span> →</a></div></section>
@@ -1004,7 +1012,7 @@ html[lang=en] #research h2{font-size:clamp(36px,3.93vw,64px)}
   <path fill="#f2d8a2" d="m327 405 23-5 14 48-25 5Z"/>
   <circle class="gold seam" cx="345" cy="437" r="5"/>
  </g>
-<g class="face"><g transform="rotate(4 292.5 315) translate(196 66) scale(.215)" stroke="none"><path fill="#fffef7" d="M462,35 384,46 296,79 225,125 157,192 96,280 46,406 32,482 29,564 43,639 69,683 85,730 100,743 103,822 111,834 122,838 134,833 140,819 182,952 224,1026 303,1103 382,1159 430,1178 497,1183 551,1169 613,1130 705,1047 740,1002 765,952 783,892 806,757 805,737 853,635 861,595 886,563 888,551 870,493 871,463 853,381 793,241 750,181 669,106 645,90 519,39Z"/><image width="900" height="1200" href="assets/profilehead.webp"/></g></g>
+<g class="face"><g transform="rotate(4 292.5 315) translate(196 66) scale(.215)" stroke="none"><path fill="#fffef7" d="M462,35 384,46 296,79 225,125 157,192 96,280 46,406 32,482 29,564 43,639 69,683 85,730 100,743 103,822 111,834 122,838 134,833 140,819 182,952 224,1026 303,1103 382,1159 430,1178 497,1183 551,1169 613,1130 705,1047 740,1002 765,952 783,892 806,757 805,737 853,635 861,595 886,563 888,551 870,493 871,463 853,381 793,241 750,181 669,106 645,90 519,39Z"/><image width="900" height="1200" data-head="assets/profilehead.webp"/></g></g>
 </g></svg><span class="pf-label"><span lang="zh-CN">打个招呼！</span><span lang="en">Say hello!</span></span></button><div class="pf-content"><h3><span lang="zh-CN">国际交流与教学</span><span lang="en">International exchange and teaching</span><small>03</small></h3><div class="pf-journey"><article><time>2025.05</time><div><h4><span lang="zh-CN">留学生博士答辩组长</span><span lang="en">Doctoral Defense Coordinator</span></h4><p class="pf-meta"><span lang="zh-CN">对外经济贸易大学</span><span lang="en">University of International Business and Economics</span></p><p><span lang="zh-CN">全程用英语主持博士论文答辩，统筹现场流程，为来自 8 个国家的博士生和答辩委员做交替传译。</span><span lang="en">Led doctoral defenses in English for students from eight countries, coordinated proceedings and provided consecutive interpretation.</span></p></div></article><article><time>2024.05</time><div><h4><span lang="zh-CN">留学生赴深圳调研组长</span><span lang="en">Field Visit Team Leader · Shenzhen</span></h4><p class="pf-meta"><span lang="zh-CN">对外经济贸易大学</span><span lang="en">University of International Business and Economics</span></p><p><span lang="zh-CN">协助带领来华留学博士生走访腾讯、华为和影石，参与撰写调研报告。</span><span lang="en">Helped lead international doctoral students on visits to Tencent, Huawei and Insta360 and co-wrote the field report.</span></p></div></article><article><time>2021.09 – 2023.09</time><div><h4><span lang="zh-CN">本科课程助理</span><span lang="en">Undergraduate Teaching Assistant</span></h4><p class="pf-meta"><span lang="zh-CN">对外经济贸易大学</span><span lang="en">University of International Business and Economics</span></p><p><span lang="zh-CN">两年间组织每周学术研讨 60 余场，批阅试卷、作业和论文共 200 余份。</span><span lang="en">Organized more than 60 seminars over two years as part of a weekly series and graded over 200 exams, assignments and papers.</span></p></div></article></div><details><summary><span><span lang="zh-CN">法律实务与教学支持</span><span lang="en">Legal practice and teaching support</span><small>03</small></span></summary><div class="pf-journey"><article><time>2020.09 – 2021.08</time><div><h4><span lang="zh-CN">律师助理</span><span lang="en">Legal Assistant</span></h4><p class="pf-meta"><span lang="zh-CN">山东理证律师事务所</span><span lang="en">Shandong Lizheng Law Firm</span></p><p><span lang="zh-CN">协助办理 10 余件案件，起草、审核合同 10 余份。</span><span lang="en">Assisted with more than 10 cases and drafted or reviewed over 10 contracts.</span></p></div></article><article><time>2018.07 – 2018.12</time><div><h4><span lang="zh-CN">律师助理</span><span lang="en">Legal Assistant</span></h4><p class="pf-meta"><span lang="zh-CN">北京大成（青岛）律师事务所</span><span lang="en">Beijing Dacheng Law Offices, Qingdao</span></p><p><span lang="zh-CN">协助律师办案，整理法律文书。</span><span lang="en">Assisted lawyers with casework and organized legal documents.</span></p></div></article><article><time>2016.09 – 2017.06</time><div><h4><span lang="zh-CN">助教</span><span lang="en">Teaching Assistant</span></h4><p class="pf-meta"><span lang="zh-CN">湖南飞优教育</span><span lang="en">Hunan Feiyou Education</span></p><p><span lang="zh-CN">协助外教授课，为学生提供课后辅导，并与家长沟通学习情况。</span><span lang="en">Assisted international teachers in class, tutored students after school and discussed their progress with parents.</span></p></div></article></div></details><details><summary><span><span lang="zh-CN">校园组织经历</span><span lang="en">Student leadership</span><small>03</small></span></summary><div class="pf-journey"><article><time>2017.09 – 2018.06</time><div><h4><span lang="zh-CN">班长</span><span lang="en">Class Representative</span></h4><p class="pf-meta"><span lang="zh-CN">湖南农业大学</span><span lang="en">Hunan Agricultural University</span></p><p><span lang="zh-CN">主持班会和班委会，协调学习、文体与生活事务，统筹班级日常工作。</span><span lang="en">Chaired class and committee meetings and coordinated academic activities, cultural events, sports and student welfare.</span></p></div></article><article><time>2015.09 – 2017.06</time><div><h4><span lang="zh-CN">文体委员</span><span lang="en">Culture and Sports Representative</span></h4><p class="pf-meta"><span lang="zh-CN">湖南农业大学</span><span lang="en">Hunan Agricultural University</span></p><p><span lang="zh-CN">组织班级参加团风大赛，获二等奖。</span><span lang="en">Led my class to second place in a team spirit competition.</span></p></div></article><article><time>2015.09 – 2016.06</time><div><h4><span lang="zh-CN">组织部干事</span><span lang="en">Organization Department Assistant</span></h4><p class="pf-meta"><span lang="zh-CN">湖南农业大学</span><span lang="en">Hunan Agricultural University</span></p><p><span lang="zh-CN">统筹党课培训和主题党日活动，审核入党申请材料，整理党员档案。</span><span lang="en">Coordinated Party training and branch events, reviewed membership applications and maintained membership records.</span></p></div></article></div></details></div></div><div class="pf-links"><a href="#honors">← <span lang="zh-CN">所获荣誉</span><span lang="en">Honors</span></a><a href="#research"><span lang="zh-CN">科研成果</span><span lang="en">Research</span> →</a></div></section>
 <section class="chapter pf" id="research" aria-labelledby="research-title"><div class="pf-grid"><div class="pf-lead"><div class="pf-marker">03 / 03　RESEARCH</div><h2 id="research-title"><span lang="zh-CN">科研项目<wbr>与学术成果</span><span lang="en">Research &amp; Publications</span></h2><p><span lang="zh-CN">同样的垃圾分类政策，为什么在不同社区效果不同？我走访了 20 个社区，比较政策在一线的执行情况。</span><span lang="en">Why does the same waste-sorting policy work better in some communities than others? I visited 20 communities to compare how they put it into practice.</span></p></div><button class="pf-art" type="button" aria-controls="papers-0 papers-1"><svg xmlns="http://www.w3.org/2000/svg" class="scholar" viewBox="0 0 560 700" aria-hidden="true" focusable="false">
 <style>
@@ -1106,7 +1114,7 @@ html[lang=en] #research h2{font-size:clamp(36px,3.93vw,64px)}
 <g class="readHead">
  <g transform="rotate(-3 292.5 315) translate(196 66) scale(.215)" stroke="none">
   <path fill="#fffef7" d="M462,35 384,46 296,79 225,125 157,192 96,280 46,406 32,482 29,564 43,639 69,683 85,730 100,743 103,822 111,834 122,838 134,833 140,819 182,952 224,1026 303,1103 382,1159 430,1178 497,1183 551,1169 613,1130 705,1047 740,1002 765,952 783,892 806,757 805,737 853,635 861,595 886,563 888,551 870,493 871,463 853,381 793,241 750,181 669,106 645,90 519,39Z"/>
-  <image width="900" height="1200" href="assets/profilehead.webp"/>
+  <image width="900" height="1200" data-head="assets/profilehead.webp"/>
  </g>
  <g transform="rotate(-5 286 94)">
   <path d="M196 73 203 132Q278 99 367 134L374 70Z" fill="#0b0b0d" stroke="#fff9e9" stroke-width="8"/>
@@ -1210,7 +1218,7 @@ html[lang=en] #research h2{font-size:clamp(36px,3.93vw,64px)}
 <div class="cinema reveal" id="films">
 <div class="projector">
 <div class="screen">
-<video id="movie" preload="none" playsinline poster="assets/boxing.webp" src="assets/boxing.mp4"></video>
+<video id="movie" preload="none" playsinline data-poster="assets/boxing.webp" src="assets/boxing.mp4"></video>
 <button id="project" data-zh="播放短片" data-en="Play short film"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M10 5Q10 3 12 4L32 17Q34 18 32 19L12 32Q10 33 10 31Z" fill="currentColor"/></svg></button>
 </div>
 <div class="mixer">
@@ -1263,10 +1271,10 @@ html[lang=en] #research h2{font-size:clamp(36px,3.93vw,64px)}
 <button id="copy" aria-live="polite"><span lang="zh-CN">复制邮箱</span><span lang="en">Copy email address</span></button>
 <button class="pill cv-request" type="button" data-open-message><span lang="zh-CN">联系我获取简历</span><span lang="en">Request my CV</span><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#arrow"/></svg></button></div>
 <div class="sign"><b>Cynthialau</b><button id="replay">✳　<span lang="zh-CN">重看星空</span><span lang="en">Replay intro</span></button><span><span lang="zh-CN">过好当下，顺势而为。</span><span lang="en">Live in the moment. Go with the flow.</span></span></div></footer>
-<audio loop id="score" preload="none" src="assets/icarus.m4a" data-mp3="assets/icarus.mp3"></audio>
+
 <audio loop id="song" preload="none" src="assets/letter.m4a" data-mp3="assets/letter.mp3"></audio>
 <div id="media-error" role="status" hidden><span lang="zh-CN">播放失败，请再试一次。</span><span lang="en">Playback failed. Please try again.</span></div>
-<template id="docs"><video src="assets/guitar.mp4"></video><video src="assets/swim.mp4"></video><img data-id="0" data-zh="凑近一点，瞳孔里藏着一小点光。" data-en="Look closely for the glint in the pupil." src="assets/photo00.webp"><img data-id="1" data-zh="几张小画，拼成一面故事墙。" data-en="A little wall of stories." src="assets/photo01.webp"><img data-id="2" data-zh="绿色的漩涡。" data-en="A swirl of green." src="assets/photo02.webp"><img data-id="3" data-zh="三杯，三种心情。" data-en="Three cups, three moods." src="assets/photo03.webp"><img data-id="4" data-zh="柠檬，给这杯绿加点酸。" data-en="A slice of lemon for a little zing." src="assets/photo04.webp"><img data-id="5" data-zh="奶泡上也要有点脆。" data-en="A little crunch on the foam." src="assets/photo05.webp"><img data-id="6" data-zh="今天，绿色打底。" data-en="A green start." src="assets/photo06.webp"><img data-id="7" data-zh="杯沿刚好托住一轮小太阳。" data-en="A little sun on the rim." src="assets/photo07.webp"><img data-id="8" data-zh="一只橘子，藏在杯子上。" data-en="An orange hiding on the cup." src="assets/photo08.webp"><img data-id="9" data-zh="一抹红，一杯绿。" data-en="A dash of red on green." src="assets/photo09.webp"><img data-id="10" data-zh="从杯底往上看，一层又一层。" data-en="Layer by layer." src="assets/photo10.webp"><img data-id="11" data-zh="一颗心，刚好铺满杯口。" data-en="A heart that fills the cup." src="assets/photo11.webp"><img data-id="12" data-zh="再来一颗，换只杯子。" data-en="Another heart, another cup." src="assets/photo12.webp"><img data-id="13" data-zh="杯里杯外，都开了花。" data-en="Flowers inside and out." src="assets/photo13.webp"><img data-id="14" data-zh="这杯咖啡有两只脚，还会笑。" data-en="Two little feet and a smile." src="assets/photo14.webp"><img data-id="15" data-zh="今天的奶泡有座小岛。" data-en="A tiny island of foam." src="assets/photo15.webp"><img data-id="16" data-zh="一小枝绿，浮在奶泡上。" data-en="A sprig of green floating on the foam." src="assets/photo16.webp"><img data-id="17" data-zh="今天这片叶子，长在咖啡里。" data-en="Today’s leaf grew in a coffee cup." src="assets/photo17.webp"><img data-id="18" data-zh="在草地上，晒足太阳。" data-en="A patch of grass and plenty of sun." src="assets/photo18.webp"><img data-id="19" data-zh="铅笔和纸，练习一抹唇色。" data-en="A pencil study in colour." src="assets/photo19.webp"><img data-id="20" data-zh="风衣一穿，奶酪先生准备出门办案。" data-en="Trench coat on. Mr Cheese is off to solve a case." src="assets/photo20.webp"><img data-id="22" data-zh="换个表情，再来一张。" data-en="One more with a wink." src="assets/photo22.webp"><img data-id="24" data-zh="海风把发型也带走了。" data-en="The sea breeze took care of the hair." src="assets/photo24.webp"><img data-id="26" data-zh="课表之外，还有一座城可以慢慢走。" data-en="Beyond the lecture halls, a whole city to explore on foot." src="assets/photo26.webp"><img data-id="28" data-zh="爱丁堡的风，吹过山坡。" data-en="A breezy hillside in Edinburgh." src="assets/photo28.webp"><img data-id="29" data-zh="走到树荫底下，停一会儿。" data-en="A pause in the shade." src="assets/photo29.webp"></template>
+<template id="docs"><video src="assets/guitar.mp4"></video><video src="assets/swim.mp4"></video><img data-id="0" data-thumb="assets/thumb00.webp" data-zh="凑近一点，瞳孔里藏着一小点光。" data-en="Look closely for the glint in the pupil." src="assets/photo00.webp"><img data-id="1" data-thumb="assets/thumb01.webp" data-zh="几张小画，拼成一面故事墙。" data-en="A little wall of stories." src="assets/photo01.webp"><img data-id="2" data-thumb="assets/thumb02.webp" data-zh="绿色的漩涡。" data-en="A swirl of green." src="assets/photo02.webp"><img data-id="3" data-thumb="assets/thumb03.webp" data-zh="三杯，三种心情。" data-en="Three cups, three moods." src="assets/photo03.webp"><img data-id="4" data-thumb="assets/thumb04.webp" data-zh="柠檬，给这杯绿加点酸。" data-en="A slice of lemon for a little zing." src="assets/photo04.webp"><img data-id="5" data-thumb="assets/thumb05.webp" data-zh="奶泡上也要有点脆。" data-en="A little crunch on the foam." src="assets/photo05.webp"><img data-id="6" data-thumb="assets/thumb06.webp" data-zh="今天，绿色打底。" data-en="A green start." src="assets/photo06.webp"><img data-id="7" data-thumb="assets/thumb07.webp" data-zh="杯沿刚好托住一轮小太阳。" data-en="A little sun on the rim." src="assets/photo07.webp"><img data-id="8" data-thumb="assets/thumb08.webp" data-zh="一只橘子，藏在杯子上。" data-en="An orange hiding on the cup." src="assets/photo08.webp"><img data-id="9" data-thumb="assets/thumb09.webp" data-zh="一抹红，一杯绿。" data-en="A dash of red on green." src="assets/photo09.webp"><img data-id="10" data-thumb="assets/thumb10.webp" data-zh="从杯底往上看，一层又一层。" data-en="Layer by layer." src="assets/photo10.webp"><img data-id="11" data-thumb="assets/thumb11.webp" data-zh="一颗心，刚好铺满杯口。" data-en="A heart that fills the cup." src="assets/photo11.webp"><img data-id="12" data-thumb="assets/thumb12.webp" data-zh="再来一颗，换只杯子。" data-en="Another heart, another cup." src="assets/photo12.webp"><img data-id="13" data-thumb="assets/thumb13.webp" data-zh="杯里杯外，都开了花。" data-en="Flowers inside and out." src="assets/photo13.webp"><img data-id="14" data-thumb="assets/thumb14.webp" data-zh="这杯咖啡有两只脚，还会笑。" data-en="Two little feet and a smile." src="assets/photo14.webp"><img data-id="15" data-thumb="assets/thumb15.webp" data-zh="今天的奶泡有座小岛。" data-en="A tiny island of foam." src="assets/photo15.webp"><img data-id="16" data-thumb="assets/thumb16.webp" data-zh="一小枝绿，浮在奶泡上。" data-en="A sprig of green floating on the foam." src="assets/photo16.webp"><img data-id="17" data-thumb="assets/thumb17.webp" data-zh="今天这片叶子，长在咖啡里。" data-en="Today’s leaf grew in a coffee cup." src="assets/photo17.webp"><img data-id="18" data-thumb="assets/thumb18.webp" data-zh="在草地上，晒足太阳。" data-en="A patch of grass and plenty of sun." src="assets/photo18.webp"><img data-id="19" data-thumb="assets/thumb19.webp" data-zh="铅笔和纸，练习一抹唇色。" data-en="A pencil study in colour." src="assets/photo19.webp"><img data-id="20" data-thumb="assets/thumb20.webp" data-zh="风衣一穿，奶酪先生准备出门办案。" data-en="Trench coat on. Mr Cheese is off to solve a case." src="assets/photo20.webp"><img data-id="22" data-thumb="assets/thumb22.webp" data-zh="换个表情，再来一张。" data-en="One more with a wink." src="assets/photo22.webp"><img data-id="24" data-thumb="assets/thumb24.webp" data-zh="海风把发型也带走了。" data-en="The sea breeze took care of the hair." src="assets/photo24.webp"><img data-id="26" data-thumb="assets/thumb26.webp" data-zh="课表之外，还有一座城可以慢慢走。" data-en="Beyond the lecture halls, a whole city to explore on foot." src="assets/photo26.webp"><img data-id="28" data-thumb="assets/thumb28.webp" data-zh="爱丁堡的风，吹过山坡。" data-en="A breezy hillside in Edinburgh." src="assets/photo28.webp"><img data-id="29" data-thumb="assets/thumb29.webp" data-zh="走到树荫底下，停一会儿。" data-en="A pause in the shade." src="assets/photo29.webp"></template>
 <script>const $=q=>document.querySelector(q), all=q=>Array.from(document.querySelectorAll(q))
 const root=document.documentElement, header=$('header'),menu=$('#menu'),nav=$('nav')
 const motion=matchMedia('(prefers-reduced-motion: reduce)')
@@ -1284,7 +1292,26 @@ if(compact&&choices.every(btn=>btn.dataset.mobile)){
  choices.forEach((btn,i)=>clips[i]=btn.dataset.mobile)
  film.src=clips[0]
 }
-choices[0].querySelector('img').src=film.poster
+function whenNear(el,load,margin=900){
+ if(!('IntersectionObserver' in window)){load();return}
+ const observer=new IntersectionObserver(entries=>{
+  if(!entries.some(e=>e.isIntersecting))return
+  observer.disconnect();load()
+ },{rootMargin:margin+'px 0px'})
+ observer.observe(el)
+}
+function prepareHeads(){
+ for(const face of all('image[data-head]')){
+  whenNear(face.closest('section'),()=>face.setAttribute('href',face.dataset.head))
+ }
+}
+if(location.hash)prepareHeads()
+function preparePoster(){
+ const cover=film.dataset.poster||film.poster
+ if(!film.poster)film.poster=cover
+ choices[0].querySelector('img').src=cover
+}
+whenNear(film,preparePoster)
 let en=0,clipIndex=0
 const tr=(a,b)=>en?b:a
 function caption(){
@@ -1333,7 +1360,26 @@ function queueUpdate(){
 addEventListener('scroll',queueUpdate,{passive:true})
 addEventListener('resize',queueUpdate);updateNav()
 const portrait=$('.portrait'),art=$('.art')
+const [firstFace,secondFace]=portrait.querySelectorAll('img')
+function loadPortrait(img){
+ if(img.hasAttribute('src'))return
+ const {small,medium,full}=img.dataset
+ img.src=innerWidth<=700?small:innerWidth<=1500?medium:full
+}
+function prepareSmile(){
+ if(!firstFace.naturalWidth){
+  firstFace.addEventListener('load',prepareSmile,{once:true})
+  return
+ }
+ secondFace.fetchPriority='low'
+ loadPortrait(secondFace)
+}
+if(!location.hash)loadPortrait(firstFace)
+else whenNear(portrait,()=>{loadPortrait(firstFace);prepareSmile()},300)
+secondFace.addEventListener('load',()=>portrait.classList.add('smile-ready'))
+if(secondFace.naturalWidth)portrait.classList.add('smile-ready')
 portrait.onclick=()=>{
+ loadPortrait(secondFace)
  portrait.setAttribute('aria-pressed',portrait.getAttribute('aria-pressed')==='true'?'false':'true')
  if(!motion.matches)art.animate([{rotate:'0deg'},{rotate:'-3deg',scale:'.97'},{rotate:'2deg'},{rotate:'0deg'}],{duration:330})
 }
@@ -1444,6 +1490,7 @@ film.onended=()=>{
 }
 project.onclick=()=>playMedia(film)
 choices.forEach((btn,i)=>btn.onclick=()=>{
+ if(!choices[0].querySelector('img').hasAttribute('src'))preparePoster()
  if(clipIndex===i&&!film.paused){film.pause();return}
  select(choices,btn)
  if(clipIndex!==i){
@@ -1541,6 +1588,8 @@ function leave(e){
  score.autoplay=false
  score.preload='none'
  leaving=true;promptForMusic(false);origin=performance.now();fadeScore()
+ if(!location.hash)prepareHeads()
+ prepareSmile()
  pointer=[e.clientX||innerWidth/2,e.clientY||innerHeight/2]
  const sun=$('.sun').getBoundingClientRect(),planet=$('#planet')
  planet.style.cssText='width:'+sun.width+'px;left:'+sun.left+'px;top:'+sun.top+'px'
@@ -1548,6 +1597,7 @@ function leave(e){
  setTimeout(()=>{
   score.pause()
   if(score.dataset.mp3)score.load()
+  if(song.dataset.mp3&&!navigator.connection?.saveData&&song.preload==='none')song.preload='metadata'
   cancelAnimationFrame(frame);sky.hidden=true;sky.classList.remove('dawn');root.classList.remove('opening')
   for(const el of all('header,main,footer,.skip'))el.inert=false
   if(!motion.matches){
@@ -1592,6 +1642,7 @@ const groups=[[14,20,24,0,17,28,2,19,18,4,1,26,3,8,29,5,6,22,10,11,7,12,9,15,13,
  [14,17,2,3,4,5,6,7,8,9,10,11,12,13,15,16],[0,1,19,20],[24,28,18,22,26,29]]
 const photos=Object.fromEntries(Array.from(docs.querySelectorAll('img'),i=>[i.dataset.id,i]))
 const gallery=$('#carousel'),filters=all('#filters button'),viewer=$('#viewer'),card=$('#card'),zoom=$('#zoom')
+let albumReady=false
 let group=0,pos=0,dragStart=null,dragOffset=0,wasDragged=false
 function current(){return groups[group][pos]}
 function slide(n){
@@ -1602,7 +1653,7 @@ function slide(n){
 function renderAlbum(){
  gallery.replaceChildren(...groups[group].map(id=>{
   const btn=document.createElement('button'),img=new Image()
-  img.src=photos[id].src;img.alt=photos[id].dataset[en?'en':'zh'];img.draggable=false;img.loading='lazy'
+  img.alt=photos[id].dataset[en?'en':'zh'];img.draggable=false;img.decoding='async'
   btn.append(img)
   btn.onclick=()=>{
    if(wasDragged)return
@@ -1617,6 +1668,11 @@ function layout(){
  Array.from(gallery.children).forEach((el,i)=>{
   const d=((i-pos+n+Math.floor(n/2))%n-Math.floor(n/2))+dragOffset/step
   const a=Math.abs(d)
+  if(albumReady&&a<=3.1){
+   const img=el.firstElementChild,photo=photos[groups[group][i]]
+   img.fetchPriority=i===pos?'high':'low'
+   if(!img.hasAttribute('src'))img.src=photo.dataset.thumb||photo.src
+  }
   el.style.visibility=a>3.1?'hidden':'visible'
   el.style.zIndex=String(100-Math.round(a*10));el.tabIndex=i===pos?0:-1
   el.style.transform='translate(-50%,-50%) translate3d('+d*step+'px,'+Math.min(a*a*8,53)+'px,'+(-a*98)+'px) rotateY('+d*-21+'deg)'
@@ -1684,6 +1740,7 @@ card.onpointermove=e=>{
 }
 card.onpointerleave=()=>card.style.transform=''
 renderAlbum()
+whenNear(gallery,()=>{albumReady=true;layout()})
 
 $('#send').onclick=()=>{
  const btn=$('#send');btn.classList.add('flight');setTimeout(()=>btn.classList.remove('flight'),1600)
