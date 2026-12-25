@@ -724,7 +724,7 @@ footer>p{margin:25px 0;font-size:clamp(16px,1.4vw,25px);line-height:1.65}
 <div class="message-card">
 <div class="viewbar"><h2 id="message-title"><span lang="zh-CN">认识一下吧！</span><span lang="en">Let’s connect.</span></h2><button id="message-close" type="button" data-zh="关闭" data-en="Close">×</button></div>
 <p class="message-intro"><span lang="zh-CN">如果你有合适的工作机会，欢迎联系我获取简历。</span><span lang="en">If you have a suitable opportunity, please get in touch to request my CV.</span></p>
-<form name="cv-request" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field">
+<form name="cv-request" method="POST" action="https://extraordinary-malasada-e746aa.netlify.app/" data-netlify="true" netlify-honeypot="bot-field">
 <input type="hidden" name="form-name" value="cv-request">
 <p class="message-honeypot" aria-hidden="true"><label>不要填写 <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 <label><span><span lang="zh-CN">称呼</span><span lang="en">Your name</span></span><input name="visitor-name" autocomplete="name" required data-placeholder-zh="请输入您的称呼" data-placeholder-en="Your name"></label>
@@ -1183,6 +1183,6 @@ const openMessage=()=>{ messageStatus.hidden=true; message.showModal(); message.
 all('[data-open-message]').forEach(btn=>btn.onclick=openMessage)
 $('#message-close').onclick=()=>message.close()
 message.onclick=e=>{if(e.target===message)message.close()}
-messageForm.onsubmit=async e=>{ e.preventDefault(); const submit=messageForm.querySelector('.message-submit'); submit.disabled=true; messageStatus.hidden=true; try{ const data=new URLSearchParams(new FormData(messageForm)); const response=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:data.toString()}); if(!response.ok)throw Error('submission failed'); messageForm.reset(); messageStatus.textContent=tr('已收到留言，我会尽快回复。','Message received. I will reply soon.'); messageStatus.className='message-status success' }catch{ messageStatus.textContent=tr('发送失败，请检查网络后再试，已保留填写内容。','Could not send. Please check your connection and try again. Your message is still here.'); messageStatus.className='message-status error' }finally{ messageStatus.hidden=false; submit.disabled=false } }
+messageForm.onsubmit=async e=>{ e.preventDefault(); const submit=messageForm.querySelector('.message-submit'); submit.disabled=true; messageStatus.hidden=true; try{ const data=new URLSearchParams(new FormData(messageForm)); const crossSite=location.hostname.endsWith('github.io'); const response=await fetch(messageForm.action,{method:'POST',mode:crossSite?'no-cors':'same-origin',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:data.toString()}); if(response.type!=='opaque'&&!response.ok)throw Error('submission failed'); messageForm.reset(); messageStatus.textContent=tr('已收到留言，我会尽快回复。','Message received. I will reply soon.'); messageStatus.className='message-status success' }catch{ messageStatus.textContent=tr('发送失败，请检查网络后再试，已保留填写内容。','Could not send. Please check your connection and try again. Your message is still here.'); messageStatus.className='message-status error' }finally{ messageStatus.hidden=false; submit.disabled=false } }
 
 </script></body></html>
