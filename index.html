@@ -539,6 +539,26 @@ footer>p{margin:25px 0;font-size:clamp(16px,1.4vw,25px);line-height:1.65}
 .cv-options.above{top:auto;bottom:calc(100% + 12px)}
 .cv-options a{display:flex;align-items:center;min-height:46px;padding:10px 12px;font-size:clamp(13px,1.1vw,16px);font-weight:700;line-height:1.4;border-radius:11px}
 .cv-options a:hover,.cv-options a:focus-visible{background:var(--yellow);outline-offset:-3px}
+.cv-request{font:inherit}
+#message{border:0;padding:0;background:transparent;color:var(--blue);width:min(92vw,620px);max-height:96svh}
+#message::backdrop{background:#061738ed}
+.message-card{padding:clamp(22px,4vw,42px);border:3px solid var(--blue);border-radius:24px;background:var(--paper);box-shadow:8px 8px 0 var(--yellow)}
+.message-card .viewbar{margin-bottom:16px}
+.message-card h2{font:900 clamp(28px,4vw,48px)/1.05 var(--heavy)}
+#message-close{font-size:32px;line-height:46px;width:46px}
+.message-intro{font-size:16px;line-height:1.6;margin-bottom:20px}
+.message-card form{display:grid;gap:13px}
+.message-card label{display:grid;gap:6px;font-size:14px;font-weight:750}
+.message-card input,.message-card textarea{width:100%;border:2px solid var(--blue);border-radius:11px;padding:11px 12px;color:var(--blue);background:#fffdf5;font:inherit;line-height:1.45}
+.message-card textarea{resize:vertical;min-height:100px}
+.message-card input:focus,.message-card textarea:focus{outline:3px dashed var(--red);outline-offset:2px}
+.message-card input::placeholder,.message-card textarea::placeholder{color:#87909a;opacity:1}
+.message-private{font-size:13px;color:#6f7781;line-height:1.45}
+.message-submit{justify-self:start;border:0}
+.message-submit:disabled{opacity:.55;cursor:wait}
+.message-status{margin:0;padding:10px 12px;border-radius:10px;font-weight:700;line-height:1.4}
+.message-status.success{background:#dff4d1}.message-status.error{background:#ffe1d8}
+.message-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
 </style>
 </head>
 <body>
@@ -569,7 +589,7 @@ footer>p{margin:25px 0;font-size:clamp(16px,1.4vw,25px);line-height:1.65}
 </nav>
 <div class="tools">
 <button id="lang" data-zh="Switch to English" data-en="切换为中文"><span>中</span> / <span>EN</span></button>
-<a class="pill cv-request" href="#contact"><span lang="zh-CN">联系我获取简历</span><span lang="en">Request CV by email</span><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#arrow"/></svg></a>
+<button class="pill cv-request" type="button" data-open-message><span lang="zh-CN">联系我获取简历</span><span lang="en">Request CV by email</span><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#arrow"/></svg></button>
 <button id="menu" aria-controls="nav" aria-expanded="false" data-zh="章节菜单" data-en="Chapters"><i></i><i></i></button>
 </div>
 </header>
@@ -700,6 +720,23 @@ footer>p{margin:25px 0;font-size:clamp(16px,1.4vw,25px);line-height:1.65}
 <button id="card" aria-pressed="false" data-zh="翻面" data-en="Flip photo"><span id="flip"><span class="front"><img alt="" draggable="false"><i id="lens"></i></span><span class="back"></span></span></button>
 <div class="controls"><button id="left" data-zh="上一张" data-en="Previous photo">←</button><button id="turn"><span lang="zh-CN">翻面</span><span lang="en">Flip</span></button><button id="zoom" aria-pressed="false"><span lang="zh-CN">放大镜</span><span lang="en">Lens</span></button><button id="right" data-zh="下一张" data-en="Next photo">→</button></div>
 </dialog>
+<dialog id="message" aria-labelledby="message-title">
+<div class="message-card">
+<div class="viewbar"><h2 id="message-title"><span lang="zh-CN">认识一下吧！</span><span lang="en">Let’s connect.</span></h2><button id="message-close" type="button" data-zh="关闭" data-en="Close">×</button></div>
+<p class="message-intro"><span lang="zh-CN">如果你有合适的工作机会，欢迎联系我获取简历。</span><span lang="en">If you have a suitable opportunity, please get in touch to request my CV.</span></p>
+<form name="cv-request" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field">
+<input type="hidden" name="form-name" value="cv-request">
+<p class="message-honeypot" aria-hidden="true"><label>不要填写 <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+<label><span><span lang="zh-CN">称呼</span><span lang="en">Your name</span></span><input name="visitor-name" autocomplete="name" required data-placeholder-zh="请输入您的称呼" data-placeholder-en="Your name"></label>
+<label><span><span lang="zh-CN">联系邮箱</span><span lang="en">Email</span></span><input name="email" type="email" autocomplete="email" required data-placeholder-zh="方便我回复您" data-placeholder-en="So I can reply"></label>
+<label><span><span lang="zh-CN">单位或招聘岗位</span><span lang="en">Organization or role</span></span><input name="organization" required data-placeholder-zh="例如：某某单位 · 招聘岗位" data-placeholder-en="Organization · role"></label>
+<label><span><span lang="zh-CN">留言内容</span><span lang="en">Message</span></span><textarea name="message" rows="4" required data-placeholder-zh="请标明来意、所在单位和想招聘的岗位" data-placeholder-en="Please tell me your organization, role and reason for getting in touch"></textarea></label>
+<p class="message-private">🔒 <span lang="zh-CN">留言不会公开展示，仅用于回复和发送简历。</span><span lang="en">Your message is private and used only to reply and send a CV.</span></p>
+<button class="pill message-submit" type="submit"><span lang="zh-CN">发送留言</span><span lang="en">Send message</span><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M1 12 31 2 21 31 15 19 26 7 12 17Z"/></svg></button>
+<p class="message-status" role="status" aria-live="polite" hidden></p>
+</form>
+</div>
+</dialog>
 <footer id="contact">
 <div class="kicker">CONTACT　/　<span lang="zh-CN">联系我</span><span lang="en">Contact</span><a href="#top"><span lang="zh-CN">回到顶部 ↑</span><span lang="en">Back to top ↑</span></a></div>
 <h2 class="reveal"><span lang="zh-CN">聊聊？</span><span lang="en">Let’s talk.</span></h2>
@@ -707,7 +744,7 @@ footer>p{margin:25px 0;font-size:clamp(16px,1.4vw,25px);line-height:1.65}
 <div class="contact"><a href="mailto:cynthialau163@163.com">cynthialau163@163.com <svg viewBox="0 0 32 32" aria-hidden="true"><use href="#arrow"/></svg></a>
 <a class="pill" id="send" href="mailto:cynthialau163@163.com"><span lang="zh-CN">写邮件</span><span lang="en">Write an email</span><svg viewBox="0 0 32 32"><path fill="currentColor" d="M1 12 31 2 21 31 15 19 26 7 12 17Z"/></svg></a>
 <button id="copy" aria-live="polite"><span lang="zh-CN">复制邮箱</span><span lang="en">Copy email address</span></button>
-<a class="pill cv-request" href="#contact"><span lang="zh-CN">联系我获取简历</span><span lang="en">Request CV by email</span><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+<button class="pill cv-request" type="button" data-open-message><span lang="zh-CN">联系我获取简历</span><span lang="en">Request CV by email</span><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#arrow"/></svg></button></div>
 <div class="sign"><b>Cynthialau</b><button id="replay">✳　<span lang="zh-CN">重看星空</span><span lang="en">Replay intro</span></button><span><span lang="zh-CN">过好当下，顺势而为。</span><span lang="en">Live in the moment. Go with the flow.</span></span></div></footer>
 <audio loop id="score" preload="none" src="assets/icarus.m4a" data-mp3="assets/icarus.mp3"></audio>
 <audio loop id="song" preload="none" src="assets/letter.m4a" data-mp3="assets/letter.mp3"></audio>
@@ -741,6 +778,7 @@ function language(){
  document.title=en?'Fengwei Liu · Cynthialau | Policy research & applied AI':'刘丰玮 Cynthialau · 政策研究与 AI 实践'
  all('[data-zh]').forEach(el=>el.setAttribute('aria-label',el.dataset[en?'en':'zh']))
  caption()
+ all('#message input[data-placeholder-zh],#message textarea[data-placeholder-zh]').forEach(el=>el.placeholder=el.dataset[en?'placeholderEn':'placeholderZh'])
 }
 language()
 $('#lang').onclick=()=>{
@@ -1140,4 +1178,11 @@ $('#copy').onclick=async()=>{
  btn.textContent=ok?tr('已复制','Copied'):tr('请手动复制邮箱','Please copy the address')
  setTimeout(()=>btn.textContent=tr('复制邮箱','Copy email address'),1700)
 }
+const message=$('#message'),messageForm=message.querySelector('form'),messageStatus=message.querySelector('.message-status')
+const openMessage=()=>{ messageStatus.hidden=true; message.showModal(); message.querySelector('input:not([type=hidden]):not([name=bot-field])').focus() }
+all('[data-open-message]').forEach(btn=>btn.onclick=openMessage)
+$('#message-close').onclick=()=>message.close()
+message.onclick=e=>{if(e.target===message)message.close()}
+messageForm.onsubmit=async e=>{ e.preventDefault(); const submit=messageForm.querySelector('.message-submit'); submit.disabled=true; messageStatus.hidden=true; try{ const data=new URLSearchParams(new FormData(messageForm)); const response=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:data.toString()}); if(!response.ok)throw Error('submission failed'); messageForm.reset(); messageStatus.textContent=tr('已收到留言，我会尽快回复。','Message received. I will reply soon.'); messageStatus.className='message-status success' }catch{ messageStatus.textContent=tr('发送失败，请检查网络后再试，已保留填写内容。','Could not send. Please check your connection and try again. Your message is still here.'); messageStatus.className='message-status error' }finally{ messageStatus.hidden=false; submit.disabled=false } }
+
 </script></body></html>
