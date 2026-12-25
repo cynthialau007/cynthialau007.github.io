@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffde54">
 <title>刘丰玮 Cynthialau · 政策研究与 AI 实践</title>
-<meta name="description" content="刘丰玮，对外经济贸易大学 2027 届管理学博士生。社区调研、双语沟通与 AI 工作流。">
+<meta name="description" content="刘丰玮，对外经济贸易大学 2027 届管理学博士。社区调研、双语沟通与 AI 工作流。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23ffde54'/%3E%3Cpath d='M44 22A16 16 0 1 0 44 42' fill='none' stroke='%23102f77' stroke-width='10'/%3E%3C/svg%3E">
 <style>:root{
  --blue:#102f77;--yellow:#ffde54;--red:#fc502c;--paper:#fff9e9;
@@ -559,6 +559,100 @@ footer>p{margin:25px 0;font-size:clamp(16px,1.4vw,25px);line-height:1.65}
 .message-status{margin:0;padding:10px 12px;border-radius:10px;font-weight:700;line-height:1.4}
 .message-status.success{background:#dff4d1}.message-status.error{background:#ffe1d8}
 .message-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+
+/* Three sections under About */
+.profile-jumps{display:flex;flex-wrap:wrap;gap:10px 24px;margin:30px 0 0 32px;font-size:clamp(14px,1.1vw,19px);font-weight:700}
+.profile-jumps a{display:inline-flex;align-items:center;gap:.35em;min-height:44px;border-bottom:2px solid var(--red)}
+.profile-jumps a:hover{transform:translateY(-2px)}
+.pf{overflow:visible;padding-block:clamp(48px,5vw,92px);line-height:1.55;scroll-margin-top:4px}
+#honors{background:var(--paper)}
+#experience{background:var(--yellow)}
+#research{background:var(--blue);color:var(--paper)}
+.pf-grid{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(0,1fr);column-gap:3%;align-items:start}
+.pf-lead,.pf-content{grid-column:1;min-width:0}
+.pf-marker{display:flex;align-items:center;gap:14px;font:700 14px/1.4 Menlo,Consolas,monospace;letter-spacing:.06em}
+.pf-marker:before{content:"";width:44px;height:5px;background:var(--red);transform:rotate(-4deg)}
+.pf h2{font:950 clamp(56px,6.7vw,108px)/1.12 var(--heavy);letter-spacing:-.055em;margin:16px 0 20px;-webkit-text-stroke:.018em;text-wrap:balance}
+#research h2{font-size:clamp(41px,5.25vw,84px);word-break:keep-all}
+html[lang=en] .pf h2{font-size:clamp(42px,5vw,80px)}
+html[lang=en] #research h2{font-size:clamp(36px,3.93vw,64px)}
+.pf-lead p{font-size:clamp(17px,1.42vw,22px);line-height:1.7;font-weight:500;text-wrap:balance}
+.pf-art{grid-column:2;grid-row:1/3;position:sticky;top:88px;justify-self:center;width:100%;max-width:460px;display:block;font-weight:800}
+.pf-art svg{display:block;width:100%;height:auto;pointer-events:none}
+.pf-art .pf-label{display:inline-block;transform:rotate(-3deg);font-size:15px;padding:7px 16px;border-radius:7px;color:var(--blue);border:2px solid;background:var(--paper);box-shadow:3px 4px var(--blue);margin:4px auto}
+#research .pf-label{background:var(--yellow);box-shadow:3px 4px var(--paper)}
+.pf-art:disabled{cursor:default}
+.pf-art:disabled .pf-label{display:none}
+.pf-art:hover .pf-label{transform:rotate(0)}
+.pf-art.pf-idle svg *{animation-play-state:paused!important}
+.pf-content{margin-top:36px}
+.pf h3,.pf summary{font-size:clamp(18px,1.6vw,25px);font-weight:850;margin:0}
+.pf h3,.pf-tabs{margin-bottom:18px}
+.pf small{font:600 14px monospace;vertical-align:middle;margin-left:10px}
+.pf article{overflow-wrap:anywhere}
+.pf-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:24px}
+.pf-cards article{position:relative;padding:22px 20px;border:2px solid;border-radius:18px;box-shadow:3px 4px var(--blue);background:var(--yellow)}
+.pf-cards article:nth-child(2),.pf-cards article:nth-child(3){background:#fffef9}
+.pf-cards article:before{content:"✦";position:absolute;right:20px;top:9px;color:var(--red);font-size:30px}
+.pf time{font:700 14px/1.5 Menlo,Consolas,monospace;letter-spacing:.01em;display:block;margin-bottom:7px}
+.pf h4{font-size:clamp(19px,1.52vw,25px);line-height:1.4;font-weight:800;letter-spacing:-.018em;text-wrap:pretty;margin:0}
+.pf article p{font-size:clamp(15px,1.2vw,18px);margin-top:7px;line-height:1.65;padding:0}
+.pf article .pf-meta{font-weight:550;font-size:clamp(14px,1.1vw,17px)}
+.pf summary{padding:16px 0;min-height:54px}
+.pf-list article{padding:20px 0;border-top:1px solid color-mix(in srgb,currentColor 30%,transparent)}
+.pf details .pf-list article{display:grid;grid-template-columns:70px 1fr;gap:10px}
+.pf details time{margin-top:3px}
+.pf-journey{margin:0 0 18px 7px}
+.pf-journey article{position:relative;border-left:2px solid;padding:0 0 24px 26px}
+.pf-journey article:last-child{padding-bottom:8px}
+.pf-journey article:before{content:"";width:13px;height:13px;background:var(--paper);border:2px solid;border-radius:50%;position:absolute;top:1px;left:-9.5px}
+.pf-journey article:first-child:before{background:var(--red)}
+.pf-journey h4,.pf-journey .pf-meta{display:inline}
+.pf-journey .pf-meta:before{content:" / ";padding:0 4px}
+.pf-tabs{display:flex;align-items:center;background:var(--paper);color:var(--blue);padding:6px;gap:2px;border-radius:40px;width:fit-content;max-width:100%}
+.pf-tabs button{min-height:44px;border-radius:30px;padding:0 clamp(12px,1.28vw,20px);font-size:clamp(14px,1.2vw,18px);font-weight:750}
+.pf-tabs button[aria-pressed=true]{background:var(--blue);color:var(--paper)}
+.pf-tabs button:focus-visible{outline:3px solid var(--red);outline-offset:0}
+#research .pf-meta,#research .pf-marker{color:var(--yellow)}
+.pf-links{display:flex;justify-content:space-between;gap:14px;border-top:2px solid;padding-top:12px;margin-top:40px}
+.pf-links a{display:flex;align-items:center;font-size:clamp(15px,1.3vw,21px);font-weight:750;min-height:44px}
+.pf-links a:hover,.pf summary:hover{text-decoration:underline;text-underline-offset:5px}
+@media(min-width:931px){.pf-art{max-width:min(460px,calc((100vh - 162px)*.8))}}
+@media(max-width:1100px){.pf-cards article{padding:18px 16px}}
+@media(max-width:930px){
+ .pf-grid{grid-template-columns:minmax(0,1fr) 32%;column-gap:3%}
+ .pf-art{position:static;align-self:center;grid-row:1}
+ .pf-content{grid-column:1/3}
+ .pf h2,#research h2{font-size:clamp(32px,5.8vw,55px)}
+}
+@media(max-width:650px){
+ .profile-jumps{margin-left:0;gap:6px 15px;font-size:13px}
+ .pf-grid{grid-template-columns:minmax(0,1fr) 40%;column-gap:1%}
+ .pf-lead{display:contents}
+ .pf-marker{grid-column:1;align-self:end;font-size:11px;gap:7px;letter-spacing:.01em}
+ .pf-marker:before{width:16px;height:3px}
+ .pf h2{grid-column:1;font-size:clamp(30px,8.7vw,52px);margin:10px 0 0;line-height:1.14;align-self:start}
+ #research h2{font-size:clamp(26px,7.7vw,44px)}
+ html[lang=en] .pf h2{font-size:clamp(25px,7.35vw,44px)}
+ html[lang=en] #research h2{font-size:clamp(21px,6.4vw,40px)}
+ .pf-art{grid-row:1/3}
+ .pf-art .pf-label{font-size:12px;padding:4px 8px;line-height:1.3}
+ .pf-lead p{grid-column:1/3;margin-top:22px;font-size:16px}
+ .pf-content{margin-top:24px}
+ .pf-cards{grid-template-columns:1fr;gap:14px}
+ .pf-cards article:nth-child(3){background:var(--yellow)}
+ .pf-cards article:nth-child(4){background:#fffef9}
+ .pf-journey .pf-meta{display:block;margin-top:3px}
+ .pf-journey .pf-meta:before{display:none}
+ .pf-journey article{padding-left:18px}
+ .pf details .pf-list article{grid-template-columns:45px 1fr}
+ .pf-tabs button{padding:0 11px;font-size:14px}
+ html[lang=en] .pf-tabs button{font-size:clamp(12px,3.3vw,15px);padding:0 7px}
+ .pf-tabs small{margin-left:5px;font-size:12px}
+ .pf time{font-size:13px}.pf h4{font-size:18px}
+ .pf-links{margin-top:26px}
+}
+@media(max-width:375px){html[lang=en] .tools .pill.cv-request:before{content:"Request CV";font-size:11px}.tools .pill.cv-request{padding-inline:8px}}
 </style>
 </head>
 <body>
@@ -589,7 +683,7 @@ footer>p{margin:25px 0;font-size:clamp(16px,1.4vw,25px);line-height:1.65}
 </nav>
 <div class="tools">
 <button id="lang" data-zh="Switch to English" data-en="切换为中文"><span>中</span> / <span>EN</span></button>
-<button class="pill cv-request" type="button" data-open-message><span lang="zh-CN">联系我获取简历</span><span lang="en">Request CV by email</span><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#arrow"/></svg></button>
+<button class="pill cv-request" type="button" data-open-message><span lang="zh-CN">联系我获取简历</span><span lang="en">Request my CV</span><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#arrow"/></svg></button>
 <button id="menu" aria-controls="nav" aria-expanded="false" data-zh="章节菜单" data-en="Chapters"><i></i><i></i></button>
 </div>
 </header>
@@ -630,12 +724,435 @@ footer>p{margin:25px 0;font-size:clamp(16px,1.4vw,25px);line-height:1.65}
 <div class="question reveal"><h2><span lang="zh-CN">跨领域经历</span><span lang="en">Across disciplines</span><svg viewBox="0 0 330 23" aria-hidden="true"><use href="#draw"/></svg></h2>
 <p><span lang="zh-CN">在律所协助办理 10 余件案件，起草、审核 10 余份合同。读博期间，研究重点转向城市环境治理与公共服务。自 2025 年起，将 AI 编程用于研究写作、求职和网站开发。</span><span lang="en">At a law firm, Fengwei assisted with more than ten cases and drafted or reviewed over ten contracts. Her doctoral work focuses on urban environmental governance and public services. Since 2025, she has used AI-assisted coding for research writing, job applications and web development.</span></p>
 <div class="shortcuts"><a href="#go"><span lang="zh-CN">政策研究</span><span lang="en">Research</span> ↘</a><a href="#explain"><span lang="zh-CN">双语沟通</span><span lang="en">Communication</span> ↘</a><a href="#build"><span lang="zh-CN">AI 编程</span><span lang="en">Coding with AI</span> ↘</a></div></div>
-<ol class="timeline reveal">
+<div class="reveal"><ol class="timeline reveal">
 <li><span lang="zh-CN">法学学士</span><span lang="en">Bachelor of Laws</span><small><span lang="zh-CN">湖南农业大学</span><span lang="en">Hunan Agricultural University</span></small></li>
 <li><span lang="zh-CN">国际法硕士</span><span lang="en">Master’s in International Law</span><small><span lang="zh-CN">爱丁堡大学</span><span lang="en">University of Edinburgh</span></small></li>
 <li><span lang="zh-CN">管理学博士</span><span lang="en">PhD in Management</span><small><span lang="zh-CN">对外经济贸易大学</span><span lang="en">University of International Business and Economics</span></small></li>
 </ol>
+<div class="profile-jumps">
+<a href="#honors"><span lang="zh-CN">所获荣誉</span><span lang="en">Honors</span> ↘</a>
+<a href="#experience"><span lang="zh-CN">实践经历</span><span lang="en">Experience</span> ↘</a>
+<a href="#research"><span lang="zh-CN">科研项目与学术成果</span><span lang="en">Research &amp; publications</span> ↘</a>
+</div></div>
 </div></section>
+<section class="chapter pf" id="honors" aria-labelledby="honors-title"><div class="pf-grid"><div class="pf-lead"><div class="pf-marker">01 / 03　HONORS</div><h2 id="honors-title"><span lang="zh-CN">所获荣誉</span><span lang="en">Honors &amp; Awards</span></h2><p><span lang="zh-CN">2017 年，我在校英语演讲比赛中获得第一名。八年后，我在对外经济贸易大学获得研究生学术创新奖。</span><span lang="en">In 2017, I won my university’s English speech contest. Eight years later, I received the Graduate Award for Academic Innovation at the University of International Business and Economics.</span></p></div><button class="pf-art" type="button"><svg class="award" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 700" aria-hidden="true" focusable="false">
+<style>
+.award{--ink:#0e265b;--coat:#2651d9;--red:#ff512f;--van:#fff9e9;--lemon:#ffde54;--skin:#ffceb0;--trouser:#233c73;display:block;width:100%;height:auto;max-width:100%;overflow:visible}
+.award .pen{stroke:var(--ink);stroke-width:5;stroke-linejoin:round;stroke-linecap:round;fill:none}
+.award .seam{stroke-width:3}
+.award .paper{fill:#fffef7}
+.award .light{fill:var(--van)}
+.award .navy{fill:var(--ink)}
+.award .cobalt{fill:var(--coat)}
+.award .poppy{fill:var(--red)}
+.award .skin{fill:var(--skin)}
+.award .gold{fill:var(--lemon)}
+.award .pose{transform-origin:319px 653px}
+.award .raise{transform-origin:223px 345px}
+.award .face{transform-origin:286px 315px}
+.award .cert{transform-origin:360px 401px}
+.award .glint,.award .bits{transform-box:fill-box;transform-origin:center}
+@keyframes awRaise{0%,62%,100%{transform:rotate(0)}12%{transform:rotate(-5deg)}27%{transform:translate(-8px,-7px) rotate(5deg)}38%{transform:rotate(2deg)}46%{transform:translate(-4px,-4px) rotate(4deg)}}
+@keyframes awNod{0%,62%,100%{transform:rotate(0)}12%{transform:rotate(3deg)}32%,42%{transform:rotate(-2deg)}}
+@keyframes awHop{0%,60%,100%{transform:translateY(0)}12%{transform:scale(1.012,.983)}29%{transform:translateY(-16px) rotate(-1deg)}43%{transform:translateY(0) scale(1.01,.988)}51%{transform:translateY(-3px)}}
+@keyframes awFlick{0%,60%,100%{transform:rotate(0)}12%{transform:rotate(-4deg)}31%{transform:rotate(10deg)}46%{transform:rotate(4deg)}}
+@keyframes awCert{0%,60%,100%{transform:rotate(0)}30%{transform:rotate(5deg)}}
+@keyframes awTwinkle{0%,15%,76%,100%{transform:scale(.68) rotate(-10deg)}35%{transform:scale(1.18) rotate(9deg)}}
+@keyframes awBurst{0%,12%,100%{opacity:0;transform:translateY(20px) scale(.68)}34%{opacity:1;transform:translateY(-6px) scale(1)}75%{opacity:0;transform:translateY(18px) scale(1.065)}}
+@media(prefers-reduced-motion:no-preference){
+.award .pose,.award .raise,.award .face,.award .cert,.award .leg,.award .bits,.award .glint{animation:awHop 4s cubic-bezier(.32,0,.25,1) infinite}
+.award .leg{animation-name:awFlick;transform-origin:246px 464px}
+.award .raise{animation-name:awRaise}
+.award .face{animation-name:awNod}
+.award .cert{animation-name:awCert}
+.award .bits{animation-name:awBurst}
+.award .glint{animation-name:awTwinkle}
+.award .delay{animation-delay:-.24s}
+
+.award.paused *{animation-play-state:paused}
+}
+</style>
+<defs>
+ <path id="awStar" d="M0-29Q3-2 23 0Q3 3 0 29Q-3 3-23 0Q-3-2 0-29Z"/>
+ <path id="awBadge" d="M0-23 7-7 24-6 11 5 15 22 0 13-15 22-11 5-24-6-7-7Z"/>
+</defs>
+<circle class="gold" cx="279" cy="345" r="231"/>
+<ellipse cx="314" cy="659" rx="118" ry="10" fill="#172e65" opacity=".14"/>
+<g fill="var(--red)">
+ <g transform="translate(461 180) scale(1.38)"><use class="glint" href="#awStar"/></g>
+ <g transform="translate(75 421) scale(.89)"><use class="glint delay" href="#awStar"/></g>
+ <g transform="translate(414 557) scale(.68)"><use href="#awStar"/></g>
+</g>
+<g fill="var(--ink)">
+ <g transform="translate(173 81) scale(.72)"><use class="glint delay" href="#awStar"/></g>
+ <g transform="translate(492 225) scale(.49)"><use href="#awStar"/></g>
+ <g transform="translate(108 395) scale(.45)"><use href="#awStar"/></g>
+</g>
+<g fill="none" stroke-width="8" stroke-linecap="round">
+ <path d="m416 99 21-24m-6 41 29-8M398 86l7-25" stroke="var(--red)"/>
+ <path d="m94 590-27 16m47 2-12 27" stroke="var(--ink)"/>
+</g>
+<g class="bits" stroke-width="7" fill="none">
+ <path d="m85 107-11-19m421 176 25-13M179 599l-4 20M39 342l-19-17" stroke="var(--red)"/>
+ <path d="m136 60-2-15m323 434 13 15M63 476l10-14M524 315l16-8" stroke="var(--coat)"/>
+ <path d="m505 123q-9-21 9-17t3-19M36 385q11 9 2 17t9 15" stroke="var(--lemon)"/>
+</g>
+<g class="pose pen">
+ <!-- Sneakers and relaxed wide-leg trousers -->
+ <g class="leg">
+  <g transform="translate(129 505) rotate(22)">
+   <path class="paper" d="M27 0 56 14 42 46-3 31Z"/>
+   <path class="poppy" d="M5 6Q19 0 23 13L33 35Q45 33 50 43L33 70Q26 78-5 59L-43 35Q-68 18-48 3L-15 5Q-6-2 5 6Z"/>
+   <path class="light" d="M-53 11Q-61 27-43 36L8 69Q32 82 37 66L40 57Q29 63 9 52L-36 25Q-48 18-53 11Z"/>
+   <path class="paper seam" d="M-51 7Q-40-2-26 6L-25 31-43 20Z"/>
+   <path d="M1 10 12 34M13 14 24 39" stroke="#fff9e9" stroke-width="7"/>
+   <path class="seam" d="M-16 3-9 16M-7 4 1 19"/>
+  </g>
+  <path fill="var(--trouser)" d="M237 430Q202 464 204 488L163 492 151 485Q135 513 122 554L201 585Q224 595 243 576L306 481 298 438Z"/>
+  <path class="navy" stroke="none" d="M204 488 228 477 214 501 180 501ZM140 554Q208 571 222 556L276 466 288 494 243 574Q229 592 202 583Z"/>
+  <path d="M150 550 171 499M213 519 240 486" stroke="#5874a4" class="seam"/>
+ </g>
+ <g>
+  <path class="poppy" d="M289 616 336 605 359 624Q369 630 389 631 409 633 409 649L401 656 290 656Q280 646 289 616Z"/>
+  <path class="paper" d="M288 642Q366 645 409 642 417 657 402 659L291 659Q282 657 288 642Z"/>
+  <path class="light seam" d="M384 630Q402 629 408 642L378 643Z"/>
+  <path d="M345 623 336 636M332 624 323 636" stroke="#fff9e9" stroke-width="7"/>
+  <path class="seam" d="m361 622-7 9m16-5-6 7"/>
+ </g>
+ <path fill="var(--trouser)" d="M233 433 333 416Q344 430 347 458L362 583 357 599 366 618Q327 633 267 624L269 585 257 510 242 488"/>
+ <path class="navy" stroke="none" d="M256 482Q282 509 285 554L291 606 347 603 324 621 269 622 271 586 259 506Z"/>
+ <path class="seam" stroke="#5874a4" d="m313 470 10 114M278 611q39 4 75-4M295 459l3 28-9 6M240 477q17 1 25-20"/>
+ <path class="navy" d="m234 428 97-13 4 22q-46 15-101 12Z"/>
+ <path class="gold seam" fill-rule="evenodd" d="m280 431 24-3 2 14-24 3Z m6 3 1 7 13-2-1-6Z"/>
+ <!-- Far sleeve -->
+ <path class="light" d="M323 322Q353 307 376 342L412 409Q416 437 391 443 374 449 352 425L329 392Z"/>
+ <path class="cobalt" d="M326 319Q363 315 377 343L384 357 348 378Z"/>
+ <!-- Trophy arm -->
+ <g class="raise">
+  <path class="skin" d="M121 268 131 245Q139 235 148 246L157 265 170 303 138 313Z"/>
+  <path class="paper" d="M223 325 187 337 165 281 117 298Q125 371 151 388 171 408 235 375L248 339Z"/>
+  <path class="cobalt" d="M126 343Q143 378 162 374L203 359 216 381Q176 406 151 388 137 379 126 343Z"/>
+  <path class="seam" d="m188 337-11 12m-10-26 8 20"/>
+  <path class="cobalt" d="m114 282 50-19 8 22-49 20Z"/>
+  <path d="m122 291 44-17" stroke="#fff9e9" stroke-width="5"/>
+  <g transform="translate(111 194) rotate(-16)">
+   <path class="gold" d="M-45-38H-77Q-81 18-33 22L-37 10Q-65 6-65-26H-44ZM45-38H77Q81 18 33 22L37 10Q65 6 65-26H44Z"/>
+   <path fill="#ffac18" d="M-10 23Q-8 54-27 60L-25 65H25L27 60Q8 54 10 23Z"/>
+   <path fill="#ffbd21" d="M-52-51H52Q50 32 0 38-51 34-52-51Z"/>
+   <path class="gold" stroke="none" d="M-48-47H30Q32 22-4 32-44 25-48-47Z"/>
+   <rect class="gold" x="-56" y="-57" width="112" height="14" rx="6"/>
+   <path stroke="#fff9e9" stroke-width="7" d="M-37-30q0 22 10 33"/>
+   <use href="#awBadge" x="3" y="-6" class="poppy seam"/>
+   <path class="navy" d="M-33 62H33L38 81H-38Z"/>
+   <path class="gold" d="M-16 68H16V75H-16Z" stroke="none"/>
+   <path class="skin" d="M-19 83Q-25 74-19 66L-10 59Q-6 55-13 51-22 47-33 61-44 74-33 87-20 100 1 97L23 91Q40 87 36 79L30 77Q20 74 10 79L-5 82Z"/>
+   <path class="seam" d="m9 89 19-5"/>
+  </g>
+ </g>
+ <!-- Cropped, collegiate racing jacket -->
+ <path class="skin" d="M271 293 263 322 237 335 285 378 340 331 311 320 303 291Z"/>
+ <path class="paper" d="M249 323Q287 365 324 319L341 414Q295 441 232 430Z"/>
+ <path class="cobalt" d="M261 314Q225 316 200 325L190 383 222 377Q210 400 211 420L218 440 269 434Q256 379 267 338Z"/>
+ <path class="cobalt" d="M313 309Q340 305 362 321L370 375 353 396 361 425 316 436 306 348Z"/>
+ <path class="navy seam" d="M211 417Q234 419 265 412L269 434 218 440ZM314 413 355 406 361 425 316 436Z"/>
+ <path stroke="#fff9e9" d="M217 428 264 422M319 424 354 416"/>
+ <path class="light" d="M257 310 237 319 246 355 269 337ZM315 305 338 317 328 351 306 337Z"/>
+ <path class="seam" d="m216 338 6 39m130-25 1 25M228 401l13-14"/>
+ <path class="seam" stroke="#d98d17" d="M266 336Q275 355 287 360 299 353 305 337"/>
+ <use href="#awBadge" transform="translate(287 362) scale(.42)" fill="#ffde54" stroke-width="5"/>
+ <path class="light" stroke="none" d="M254 361Q243 352 233 360 222 370 229 381 235 389 250 383L248 376Q235 383 235 371 236 362 250 368Z"/>
+ <g class="cert">
+  <g transform="translate(402 376) rotate(13)">
+   <rect class="poppy" x="-62" y="-69" width="124" height="145" rx="6"/>
+   <rect class="paper seam" x="-52" y="-59" width="104" height="122" rx="2"/>
+   <path stroke-width="6" d="M-26-23H26"/>
+   <path class="seam" d="M-31-7H31M-31 4H31M-31 15H5M-32 41l10-9q-7 15 3 8t6 1l10-3"/>
+   <use href="#awBadge" transform="translate(0 -40) scale(.42)" class="gold" stroke-width="6"/>
+   <path class="poppy seam" d="m16 42-3 24 10-6 8 4-1-27Z"/>
+   <circle class="gold seam" cx="22" cy="34" r="15"/>
+   <use href="#awBadge" transform="translate(22 33) scale(.37)" class="poppy" stroke="none"/>
+  </g>
+  <path class="skin" d="M348 417Q353 396 361 395L377 396Q384 401 379 406L394 403Q403 404 400 412 406 416 401 421 405 425 397 431 396 438 386 440L363 442 349 435Z"/>
+  <path class="seam" d="m379 406-9 3m30 3-17 4m18 5-16 4m12 6-10 2"/>
+  <path class="paper" d="M348 372Q321 372 312 389 299 425 325 444 339 454 363 443L351 402 342 399Z"/>
+  <path class="cobalt" d="m333 406 21-7 14 46-23 6Z"/>
+  <path d="m345 407 11 36" stroke="#fff9e9"/>
+ </g>
+ <g class="face"><g transform="rotate(4 292.5 315) translate(196 66) scale(.215)" stroke="none">
+  <path fill="#fffef7" d="M462,35 384,46 296,79 225,125 157,192 96,280 46,406 32,482 29,564 43,639 69,683 85,730 100,743 103,822 111,834 122,838 134,833 140,819 182,952 224,1026 303,1103 382,1159 430,1178 497,1183 551,1169 613,1130 705,1047 740,1002 765,952 783,892 806,757 805,737 853,635 861,595 886,563 888,551 870,493 871,463 853,381 793,241 750,181 669,106 645,90 519,39Z"/>
+  <image width="900" height="1200" href="assets/profilehead.webp"/>
+ </g></g>
+</g>
+</svg><span class="pf-label"><span lang="zh-CN">点我庆祝！</span><span lang="en">Celebrate!</span></span></button><div class="pf-content"><h3><span lang="zh-CN">荣誉精选</span><span lang="en">Highlights</span><small>04</small></h3><div class="pf-cards"><article><time>2025</time><div><h4><span lang="zh-CN">研究生学术创新奖</span><span lang="en">Graduate Award for Academic Innovation</span></h4><p class="pf-meta"><span lang="zh-CN">对外经济贸易大学</span><span lang="en">University of International Business and Economics</span></p></div></article><article><time>2022 – 2024</time><div><h4><span lang="zh-CN">博士学业二等奖学金</span><span lang="en">Second-Class Doctoral Academic Scholarship</span></h4><p class="pf-meta"><span lang="zh-CN">对外经济贸易大学 · 连续三年获奖</span><span lang="en">University of International Business and Economics · Three consecutive years</span></p></div></article><article><time>2017</time><div><h4><span lang="zh-CN">英语演讲大赛第一名</span><span lang="en">First Place, English Public Speaking Contest</span></h4><p class="pf-meta"><span lang="zh-CN">湖南农业大学 · 校赛</span><span lang="en">Hunan Agricultural University · University round</span></p></div></article><article><time>2017</time><div><h4><span lang="zh-CN">第八届“外研社杯”英语演讲大赛</span><span lang="en">8th FLTRP Cup English Public Speaking Contest</span></h4><p class="pf-meta"><span lang="zh-CN">湖南省赛 · 团体三等奖、个人优胜奖</span><span lang="en">Hunan provincial round · Team third prize and individual merit award</span></p></div></article></div><details><summary><span><span lang="zh-CN">更多荣誉</span><span lang="en">More honors</span><small>07</small></span></summary><div class="pf-list"><article><time>2022</time><div><h4><span lang="zh-CN">中国政府发展优秀学员</span><span lang="en">Outstanding Participant, Chinese Government Development Program</span></h4><p class="pf-meta"><span lang="zh-CN">南开大学</span><span lang="en">Nankai University</span></p></div></article><article><time>2018</time><div><h4><span lang="zh-CN">优秀学生干部</span><span lang="en">Outstanding Student Leader</span></h4><p class="pf-meta"><span lang="zh-CN">湖南农业大学</span><span lang="en">Hunan Agricultural University</span></p></div></article><article><time>2017</time><div><h4><span lang="zh-CN">“正大杯”大学生双创营销大赛亚军</span><span lang="en">Runner-up, CP Cup Student Innovation and Entrepreneurship Marketing Competition</span></h4><p class="pf-meta"><span lang="zh-CN">湖南省赛</span><span lang="en">Hunan provincial competition</span></p></div></article><article><time>2017</time><div><h4><span lang="zh-CN">模拟法庭辩论赛团体三等奖</span><span lang="en">Team Third Prize, Moot Court Debate Competition</span></h4><p class="pf-meta"><span lang="zh-CN">湖南农业大学</span><span lang="en">Hunan Agricultural University</span></p></div></article><article><time>2017</time><div><h4><span lang="zh-CN">英语演讲大赛二等奖</span><span lang="en">Second Prize, English Speech Contest</span></h4><p class="pf-meta"><span lang="zh-CN">湖南农业大学公法学院</span><span lang="en">College of Public Administration and Law, Hunan Agricultural University</span></p></div></article><article><time>2016</time><div><h4><span lang="zh-CN">团学干部高级培训班优秀学员</span><span lang="en">Outstanding Participant, Advanced Training Program for Student and Youth League Leaders</span></h4><p class="pf-meta"><span lang="zh-CN">湖南农业大学</span><span lang="en">Hunan Agricultural University</span></p></div></article><article><time>2016</time><div><h4><span lang="zh-CN">优秀社会实践报告</span><span lang="en">Outstanding Social Practice Report</span></h4><p class="pf-meta"><span lang="zh-CN">湖南农业大学公法学院</span><span lang="en">College of Public Administration and Law, Hunan Agricultural University</span></p></div></article></div></details></div></div><div class="pf-links"><a href="#research">← <span lang="zh-CN">科研成果</span><span lang="en">Research</span></a><a href="#experience"><span lang="zh-CN">实践经历</span><span lang="en">Experience</span> →</a></div></section>
+<section class="chapter pf" id="experience" aria-labelledby="experience-title"><div class="pf-grid"><div class="pf-lead"><div class="pf-marker">02 / 03　EXPERIENCE</div><h2 id="experience-title"><span lang="zh-CN">实践经历</span><span lang="en">Experience</span></h2><p><span lang="zh-CN">我用英语主持过博士论文答辩，也带队去深圳走访过科技企业。在此之前，我在两家律所协助律师办案。</span><span lang="en">I’ve hosted doctoral defenses in English and co-led a field trip to tech companies in Shenzhen. Earlier, I worked as a legal assistant at two law firms.</span></p></div><button class="pf-art" type="button"><svg class="fieldArt" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 700" aria-hidden="true" focusable="false">
+<style>
+.fieldArt{--ink:#0e265b;--coat:#2651d9;--red:#ff512f;--van:#fff9e9;--lemon:#ffde54;--skin:#ffceb0;--trouser:#233c73;display:block;width:100%;height:auto;max-width:100%;overflow:visible}
+.fieldArt .pen{stroke:var(--ink);stroke-width:5;stroke-linejoin:round;stroke-linecap:round;fill:none}.fieldArt .seam{stroke-width:3}
+.fieldArt .paper{fill:#fffef7}.fieldArt .light{fill:var(--van)}.fieldArt .navy{fill:var(--ink)}.fieldArt .cobalt{fill:var(--coat)}.fieldArt .poppy{fill:var(--red)}.fieldArt .skin{fill:var(--skin)}.fieldArt .gold{fill:var(--lemon)}
+.fieldArt .face{transform-origin:292px 315px}
+.fieldArt .walker{transform-origin:295px 455px}
+.fieldArt .wave{transform-origin:153px 388px}
+.fieldArt .palm{transform-origin:128px 306px}
+.fieldArt .tablet{transform-origin:358px 379px}
+.fieldArt .scarf{transform-origin:263px 335px}
+.fieldArt .front{transform-origin:268px 465px}
+.fieldArt .rear{transform-origin:304px 465px}
+.fieldArt .chat{transform-origin:139px 178px}
+@keyframes walkBob{0%,50%,100%{transform:translateY(0)}25%,75%{transform:translateY(-3px)}}
+@keyframes stride{0%,100%{transform:translateX(-1px)}50%{transform:translateX(1px)}}
+@keyframes nod{0%,100%{transform:rotate(-1deg)}35%{transform:rotate(3deg)}65%{transform:rotate(-3deg)}}
+@keyframes hello{0%,55%,100%{transform:rotate(0)}12%,34%{transform:rotate(-16deg)}23%,45%{transform:rotate(8deg)}}
+@keyframes helloWrist{0%,55%,100%{transform:rotate(0)}12%,34%{transform:rotate(-12deg)}23%,45%{transform:rotate(9deg)}}
+@keyframes folio{0%,100%{transform:rotate(0)}50%{transform:rotate(4deg)}}
+@keyframes flutter{0%,100%{transform:rotate(0)}50%{transform:rotate(-9deg)}}
+@keyframes hiPop{0%,100%{transform:scale(.94)}15%,38%{transform:scale(1.09)}28%,53%{transform:scale(1)}}
+@media(prefers-reduced-motion:no-preference){
+.fieldArt .walker{animation:walkBob 2s ease-in-out infinite}
+.fieldArt .front{animation:stride 2s ease-in-out infinite}
+.fieldArt .rear{animation:stride 2s -1s ease-in-out infinite}
+.fieldArt .face{animation:nod 4s ease-in-out infinite}
+.fieldArt .wave{animation:hello 4s ease-in-out infinite}
+.fieldArt .palm{animation:helloWrist 4s ease-in-out infinite}
+.fieldArt .scarf{animation:flutter 1s ease-in-out infinite}
+.fieldArt .tablet{animation:folio 2s ease-in-out infinite}
+.fieldArt .chat{animation:hiPop 4s ease-out infinite}
+}
+</style>
+<defs>
+ <path id="fieldStar" d="M0-28Q3-3 24 0 3 3 0 28-3 3-24 0-3-3 0-28Z"/>
+</defs>
+<circle cx="282" cy="352" r="231" fill="#fff9e9"/>
+<path d="M75 478C-29 239 210 212 222 225S450 366 456 191" stroke="#f7a347" stroke-width="5" fill="none" stroke-dasharray="10 12"/>
+<g class="pen chat">
+ <g transform="translate(129 136) rotate(-10)">
+  <path d="M-62-18Q-62-45-35-45H34Q62-45 62-18V6Q62 29 34 29H23l-1 21-27-21H-35Q-62 29-62 6Z" class="paper"/>
+  <g stroke="none"><circle cx="-27" cy="-8" r="8" class="cobalt"/><circle cy="-8" r="8" class="cobalt"/><circle cx="27" cy="-8" r="8" class="poppy"/></g>
+ </g>
+</g>
+<g class="pen" transform="translate(454 174) rotate(13)">
+ <path d="M0-44Q-35-44-35-10q0 22 35 55Q35 12 35-10 35-44 0-44Z" class="poppy"/>
+ <circle cy="-10" r="13" class="light"/>
+</g>
+<g fill="var(--red)"><use href="#fieldStar" x="492" y="282"/><use href="#fieldStar" x="116" y="495"/></g>
+<g stroke-linecap="round" stroke-width="7" fill="none"><path d="m386 75 17-25m-1 43 30-10" stroke="var(--red)"/><path d="m82 404-28 14m44 4-16 23M475 505l18 12m-31 4 9 19" stroke="var(--ink)"/></g>
+<ellipse cx="305" cy="657" rx="133" ry="10" fill="var(--ink)" opacity=".13"/>
+<g class="walker pen">
+ <!-- A clear, easygoing walking stance keeps the legs and sneakers distinct. -->
+ <g class="rear">
+  <path fill="#26457f" d="M303 431Q328 424 351 435L370 522 396 590 345 604 322 538Z"/>
+  <path class="seam" stroke="#7197d3" d="m333 475 20 63 21 46"/>
+  <path class="poppy" d="m344 580 42 5 18 22q19 4 20 17l-9 12-88-4q-18-3-13-15Z"/>
+  <path class="paper" d="M329 621q50 12 96 2 15 2 15 12 0 12-15 13l-91-2q-19-2-16-14Z"/>
+  <path d="m387 598 12 17m-20-13 11 17" stroke="var(--van)" stroke-width="7"/>
+  <path class="seam" d="m400 610 12 7"/>
+ </g>
+ <g class="front">
+  <path fill="#4263b5" d="M226 431Q254 423 284 436L281 514 270 590 220 596 216 528Z"/>
+  <path class="seam" stroke="#adc6f7" d="m240 472-4 67 1 43"/>
+  <path class="poppy" d="m215 579 42 5 18 22q19 4 20 17l-9 12-88-4q-18-3-13-15Z"/>
+  <path class="paper" d="M200 621q50 12 96 2 15 2 15 12 0 12-15 13l-91-2q-19-2-16-14Z"/>
+  <path d="m258 598 12 17m-20-13 11 17" stroke="var(--van)" stroke-width="7"/>
+  <path class="seam" d="m271 610 12 7"/>
+ </g>
+ <path fill="#4263b5" d="M230 421Q272 412 339 422L345 475Q308 493 288 482 273 491 224 480Z"/>
+ <path class="navy" d="M230 421h107v24q-48 11-107 0Z"/>
+ <rect class="gold seam" x="277" y="430" width="24" height="14" rx="3"/>
+ <path class="seam" d="M293 451v17l-6 4m-50-4q10 1 18-15"/>
+ <!-- Back arm -->
+ <path class="light" d="M333 319Q367 304 382 339L407 405Q420 451 367 450L337 393Z"/>
+ <!-- Short ivory trench, striped tee and neck scarf -->
+ <path class="skin" d="M270 290 263 319 225 346 342 346 307 309 305 290Z"/>
+ <path class="navy" d="M257 323Q288 349 318 319L336 430H231Z"/>
+ <path d="M248 365H319M246 389H324M245 413H327" stroke-width="7" stroke="var(--van)"/>
+ <path class="light" d="M257 309Q197 314 187 341L211 381 190 456 269 467 265 385Z"/>
+ <path class="light" d="M316 312 363 323 352 385 368 456 312 462 311 380Z"/>
+ <path d="m257 309-32 9-7 29 22 6-11 14 35 39ZM315 311l28 9 7 28-19 4 10 14-30 40Z" fill="#f2d8a2"/>
+ <path d="m207 428 27-9 4 10-32 9Z" class="paper seam"/>
+ <circle class="gold seam" cx="250" cy="401" r="5"/><circle class="gold seam" cx="249" cy="431" r="5"/>
+ <path d="M265 313Q286 338 314 313L323 328Q294 352 256 335Z" class="poppy"/>
+ <g class="scarf">
+  <path d="M260 329Q236 346 215 331L212 347 196 354Q235 369 268 336Z" class="poppy"/>
+  <path d="M247 337Q229 364 251 379L259 364 271 364 267 331Z" class="poppy"/>
+  <path stroke="#fff9e9" class="seam" d="M240 347q-12 4-22 0m33 3 6 6"/>
+ </g>
+ <circle class="poppy seam" cx="262" cy="333" r="12"/>
+ <!-- Sleeve and open hand -->
+ <path class="light" d="M211 323Q192 320 178 342L140 371Q121 387 146 409Q175 429 218 379"/>
+ <g class="wave">
+  <g class="palm">
+   <path class="skin" d="M116 317 109 298Q91 288 85 266L78 248Q75 237 86 238L99 256 92 231Q90 220 101 222L114 245 111 222Q111 211 121 214L131 244 134 229Q139 219 146 228L145 265Q165 246 169 257 171 262 158 276L143 296 145 316Z"/>
+   <path class="seam" d="M145 265q-15 1-18 16M103 267l9 7"/>
+  </g>
+  <path class="light" d="M114 309 146 299 175 378Q177 402 156 407 131 414 121 387L100 318Z"/>
+  <path fill="#f2d8a2" d="M96 311 150 294 157 315 101 333Z"/>
+  <circle class="gold seam" cx="141" cy="308" r="5"/>
+  <path class="seam" d="m136 381 13 9"/>
+ </g>
+ <g class="tablet">
+  <g transform="translate(407 388) rotate(12)">
+   <rect x="-62" y="-79" width="124" height="155" rx="12" class="navy"/>
+   <rect x="-53" y="-69" width="106" height="128" rx="5" fill="#e1ebff" stroke="none"/>
+   <circle cx="0" cy="67" r="4" class="light" stroke="none"/>
+   <path class="cobalt" stroke="none" d="M-53-69H53V-45H-53Z"/>
+   <path d="M-33-57H-5" stroke="#fff9e9"/>
+   <path class="seam" d="M-8-21H30M-8 4H30M-8 29H16"/>
+   <path stroke="#ff512f" d="M-39-22l6 6 12-14M-39 3l6 6 12-14"/>
+  </g>
+  <path class="skin" d="M341 415Q347 400 359 399L375 399Q384 401 377 409L398 407Q410 407 406 416 412 420 406 426 410 432 404 435 404 442 397 443L371 446Q351 445 342 434Z"/>
+  <path class="seam" d="m377 409-7 2m36 5-16 2m16 8-16 1m14 8-16 1"/>
+  <path class="light" d="M329 376Q288 390 299 430 308 460 357 448L345 401 331 405"/>
+  <path fill="#f2d8a2" d="m327 405 23-5 14 48-25 5Z"/>
+  <circle class="gold seam" cx="345" cy="437" r="5"/>
+ </g>
+<g class="face"><g transform="rotate(4 292.5 315) translate(196 66) scale(.215)" stroke="none"><path fill="#fffef7" d="M462,35 384,46 296,79 225,125 157,192 96,280 46,406 32,482 29,564 43,639 69,683 85,730 100,743 103,822 111,834 122,838 134,833 140,819 182,952 224,1026 303,1103 382,1159 430,1178 497,1183 551,1169 613,1130 705,1047 740,1002 765,952 783,892 806,757 805,737 853,635 861,595 886,563 888,551 870,493 871,463 853,381 793,241 750,181 669,106 645,90 519,39Z"/><image width="900" height="1200" href="assets/profilehead.webp"/></g></g>
+</g></svg><span class="pf-label"><span lang="zh-CN">打个招呼！</span><span lang="en">Say hello!</span></span></button><div class="pf-content"><h3><span lang="zh-CN">国际交流与教学</span><span lang="en">International exchange and teaching</span><small>03</small></h3><div class="pf-journey"><article><time>2025.05</time><div><h4><span lang="zh-CN">留学生博士答辩组长</span><span lang="en">Doctoral Defense Coordinator</span></h4><p class="pf-meta"><span lang="zh-CN">对外经济贸易大学</span><span lang="en">University of International Business and Economics</span></p><p><span lang="zh-CN">全程用英语主持博士论文答辩，统筹现场流程，为来自 8 个国家的博士生和答辩委员做交替传译。</span><span lang="en">Led doctoral defenses in English for students from eight countries, coordinated proceedings and provided consecutive interpretation.</span></p></div></article><article><time>2024.05</time><div><h4><span lang="zh-CN">留学生赴深圳调研组长</span><span lang="en">Field Visit Team Leader · Shenzhen</span></h4><p class="pf-meta"><span lang="zh-CN">对外经济贸易大学</span><span lang="en">University of International Business and Economics</span></p><p><span lang="zh-CN">协助带领来华留学博士生走访腾讯、华为和影石，参与撰写调研报告。</span><span lang="en">Helped lead international doctoral students on visits to Tencent, Huawei and Insta360 and co-wrote the field report.</span></p></div></article><article><time>2021.09 – 2023.09</time><div><h4><span lang="zh-CN">本科课程助理</span><span lang="en">Undergraduate Teaching Assistant</span></h4><p class="pf-meta"><span lang="zh-CN">对外经济贸易大学</span><span lang="en">University of International Business and Economics</span></p><p><span lang="zh-CN">两年间组织每周学术研讨 60 余场，批阅试卷、作业和论文共 200 余份。</span><span lang="en">Organized more than 60 seminars over two years as part of a weekly series and graded over 200 exams, assignments and papers.</span></p></div></article></div><details><summary><span><span lang="zh-CN">法律实务与教学支持</span><span lang="en">Legal practice and teaching support</span><small>03</small></span></summary><div class="pf-journey"><article><time>2020.09 – 2021.08</time><div><h4><span lang="zh-CN">律师助理</span><span lang="en">Legal Assistant</span></h4><p class="pf-meta"><span lang="zh-CN">山东理证律师事务所</span><span lang="en">Shandong Lizheng Law Firm</span></p><p><span lang="zh-CN">协助办理 10 余件案件，起草、审核合同 10 余份。</span><span lang="en">Assisted with more than 10 cases and drafted or reviewed over 10 contracts.</span></p></div></article><article><time>2018.07 – 2018.12</time><div><h4><span lang="zh-CN">律师助理</span><span lang="en">Legal Assistant</span></h4><p class="pf-meta"><span lang="zh-CN">北京大成（青岛）律师事务所</span><span lang="en">Beijing Dacheng Law Offices, Qingdao</span></p><p><span lang="zh-CN">协助律师办案，整理法律文书。</span><span lang="en">Assisted lawyers with casework and organized legal documents.</span></p></div></article><article><time>2016.09 – 2017.06</time><div><h4><span lang="zh-CN">助教</span><span lang="en">Teaching Assistant</span></h4><p class="pf-meta"><span lang="zh-CN">湖南飞优教育</span><span lang="en">Hunan Feiyou Education</span></p><p><span lang="zh-CN">协助外教授课，为学生提供课后辅导，并与家长沟通学习情况。</span><span lang="en">Assisted international teachers in class, tutored students after school and discussed their progress with parents.</span></p></div></article></div></details><details><summary><span><span lang="zh-CN">校园组织经历</span><span lang="en">Student leadership</span><small>03</small></span></summary><div class="pf-journey"><article><time>2017.09 – 2018.06</time><div><h4><span lang="zh-CN">班长</span><span lang="en">Class Representative</span></h4><p class="pf-meta"><span lang="zh-CN">湖南农业大学</span><span lang="en">Hunan Agricultural University</span></p><p><span lang="zh-CN">主持班会和班委会，协调学习、文体与生活事务，统筹班级日常工作。</span><span lang="en">Chaired class and committee meetings and coordinated academic activities, cultural events, sports and student welfare.</span></p></div></article><article><time>2015.09 – 2017.06</time><div><h4><span lang="zh-CN">文体委员</span><span lang="en">Culture and Sports Representative</span></h4><p class="pf-meta"><span lang="zh-CN">湖南农业大学</span><span lang="en">Hunan Agricultural University</span></p><p><span lang="zh-CN">组织班级参加团风大赛，获二等奖。</span><span lang="en">Led my class to second place in a team spirit competition.</span></p></div></article><article><time>2015.09 – 2016.06</time><div><h4><span lang="zh-CN">组织部干事</span><span lang="en">Organization Department Assistant</span></h4><p class="pf-meta"><span lang="zh-CN">湖南农业大学</span><span lang="en">Hunan Agricultural University</span></p><p><span lang="zh-CN">统筹党课培训和主题党日活动，审核入党申请材料，整理党员档案。</span><span lang="en">Coordinated Party training and branch events, reviewed membership applications and maintained membership records.</span></p></div></article></div></details></div></div><div class="pf-links"><a href="#honors">← <span lang="zh-CN">所获荣誉</span><span lang="en">Honors</span></a><a href="#research"><span lang="zh-CN">科研成果</span><span lang="en">Research</span> →</a></div></section>
+<section class="chapter pf" id="research" aria-labelledby="research-title"><div class="pf-grid"><div class="pf-lead"><div class="pf-marker">03 / 03　RESEARCH</div><h2 id="research-title"><span lang="zh-CN">科研项目<wbr>与学术成果</span><span lang="en">Research &amp; Publications</span></h2><p><span lang="zh-CN">同样的垃圾分类政策，为什么在不同社区效果不同？我走访了 20 个社区，比较政策在一线的执行情况。</span><span lang="en">Why does the same waste-sorting policy work better in some communities than others? I visited 20 communities to compare how they put it into practice.</span></p></div><button class="pf-art" type="button" aria-controls="papers-0 papers-1"><svg xmlns="http://www.w3.org/2000/svg" class="scholar" viewBox="0 0 560 700" aria-hidden="true" focusable="false">
+<style>
+.scholar{display:block;width:100%;max-width:100%;height:auto;overflow:visible;--ri:#0e265b;--rp:#fff9e9;--ry:#ffde54;--rr:#ff512f;--rb:#325ce1}
+.scholar .ink{fill:none;stroke:var(--ri);stroke-linejoin:round;stroke-linecap:round;stroke-width:5}
+.scholar .ivory{fill:var(--rp)}.scholar .navy{fill:var(--ri)}.scholar .orange{fill:var(--rr)}.scholar .corn{fill:var(--ry)}.scholar .royal{fill:var(--rb)}.scholar .hand{fill:#ffceb0}.scholar .fine{stroke-width:3}
+.scholar .readHead{transform-origin:285px 315px}.scholar .cord{transform-origin:417px 87px}
+.scholar .pageFlip{transform-origin:289px 420px}.scholar .volume{transform-origin:291px 423px}
+.scholar .swingFoot{transform-origin:211px 580px}.scholar .spark{transform-box:fill-box;transform-origin:center}
+@keyframes readNod{0%,100%,72%{transform:rotate(0)}32%{transform:rotate(-4deg) translateY(4px)}48%{transform:rotate(1.5deg)}}
+@keyframes readCord{0%,100%{transform:rotate(3deg)}33%{transform:rotate(-8deg)}51%{transform:rotate(6deg)}67%{transform:rotate(-2deg)}}
+@keyframes readFoot{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(3deg)}}
+@keyframes readTurn{0%,100%{opacity:0}12%,75%{opacity:1}0%,15%{transform:scaleX(1) skewY(0)}33%{transform:scaleX(.55) skewY(-5deg)}43%{transform:scaleX(.025) skewY(-6deg)}55%{transform:scaleX(-.62) skewY(-4deg)}71%,100%{transform:scaleX(-1) skewY(0)}}
+@keyframes readLift{0%,80%,100%{transform:translateY(0)}39%{transform:translateY(-5px)}}
+@keyframes readGleam{0%,20%,85%,100%{transform:scale(.72)}47%{transform:scale(1.12) rotate(12deg)}}
+@media(prefers-reduced-motion:no-preference){
+.scholar .readHead{animation:readNod 4s ease-in-out infinite}
+.scholar .cord{animation:readCord 4s ease-in-out infinite}
+.scholar .pageFlip{animation:readTurn 4s ease-in-out infinite}
+.scholar .volume{animation:readLift 4s ease-in-out infinite}
+.scholar .swingFoot{animation:readFoot 2s ease-in-out infinite}
+.scholar .spark{animation:readGleam 4s ease-in-out infinite}
+.scholar .late{animation-delay:-1s}}
+</style>
+<defs>
+<path id="rsGlint" d="M0-30Q4-3 25 0Q3 4 0 30Q-4 4-25 0Q-3-3 0-30Z"/>
+
+</defs>
+<circle cx="281" cy="338" r="231" class="corn"/>
+<g class="ink">
+<path d="M68 208c-93 54 85 115 241 106s265-69 205-116" stroke="#fff9e9" stroke-width="4" stroke-dasharray="8 11"/>
+<circle cx="66" cy="252" r="10" class="orange"/>
+<circle cx="492" cy="270" r="9" class="royal"/>
+<g transform="translate(87 166) rotate(-15)">
+ <path class="ivory" d="M-47-31H20L44-8V43H-47Z"/>
+ <path class="corn" d="M20-31V-8H44Z"/>
+ <path d="M-30 23V10M-11 23V-1M8 23V-12" stroke="#325ce1" stroke-width="10"/>
+ <path class="fine" d="M-33 32H29"/>
+</g>
+<g transform="translate(460 342) rotate(16)">
+ <circle r="33" fill="#b9e9ff"/><path d="M23 23 36 36"/><path class="orange" d="m30 41 12-12 34 35q6 13-12 12Z"/>
+ <path d="M-18 0Q-16-15-3-17" stroke="white" stroke-width="7"/>
+</g>
+<path d="M115 273 97 256m6 38-27-4M457 115l20-26m-5 42 28-9" stroke="#ff512f" stroke-width="8"/>
+</g>
+<g fill="#fff9e9"><g transform="translate(45 388)"><use class="spark" href="#rsGlint"/></g><g transform="translate(492 484) scale(.8)"><use class="spark late" href="#rsGlint"/></g></g>
+<g fill="#ff512f"><g transform="translate(489 202)"><use class="spark" href="#rsGlint"/></g><g transform="translate(119 433) scale(.66)"><use class="spark late" href="#rsGlint"/></g></g>
+<ellipse fill="#081a45" opacity=".38" cx="291" cy="663" rx="196" ry="13"/>
+<g class="ink">
+<!-- Stack of clothbound volumes -->
+<g transform="translate(0 1)">
+ <path class="orange" d="M465 600H133q-35 0-35 29t35 29H465v-10h-11v-37h11Z"/>
+ <path class="ivory" d="M456 611H151v36h305q-10-18 0-36Z"/>
+ <path d="M361 625h82m-60 10h61" class="fine" stroke="#d5b88c"/>
+ <path class="royal" d="M404 611v37l10-8 10 8v-37Z"/>
+ <path class="corn" d="M122 546h307q31 0 31 27t-31 27H122v-10h9v-34h-9Z"/>
+ <path class="ivory" d="M133 556h264v34H133q8-19 0-34Z"/>
+ <path class="fine" d="M143 567h50m-49 11h57" stroke="#d5b88c"/>
+ <path d="M414 551v43m13-43v43" stroke="#ff512f"/>
+ <path class="royal" d="M441 489H165q-36 0-36 29t36 28h276v-10h-10v-37h10Z"/>
+ <path class="ivory" d="M431 499H192v37h239q-7-17 0-37Z"/>
+ <path d="M160 500v34m11-34v34" stroke="#fff9e9"/>
+</g>
+<!-- Perched pose with one swinging shoe -->
+<g>
+ <g transform="translate(352 578) rotate(-9)"><g>
+<path class="ivory" d="M-22-43h46l-3 58h-44Z"/>
+<path d="M-20-16h40m-40 9h40" stroke="#fe522c" stroke-width="4"/>
+<path class="orange" d="M-24 2Q-4 14 20 2L40 19Q70 20 71 41L-29 39Z"/>
+<path class="ivory" d="M-30 32q48 6 100 0 9 1 3 15H-31Z"/>
+<path d="M24 10 14 21m21-5-8 9" stroke="#fff9e9"/>
+<path class="fine" d="M-17 13v10h12"/>
+</g></g>
+ </g>
+<g class="swingFoot">
+ <g transform="translate(211 581) scale(-1 1) rotate(-11)"><g>
+<path class="ivory" d="M-22-43h46l-3 58h-44Z"/>
+<path d="M-20-16h40m-40 9h40" stroke="#fe522c" stroke-width="4"/>
+<path class="orange" d="M-24 2Q-4 14 20 2L40 19Q70 20 71 41L-29 39Z"/>
+<path class="ivory" d="M-30 32q48 6 100 0 9 1 3 15H-31Z"/>
+<path d="M24 10 14 21m21-5-8 9" stroke="#fff9e9"/>
+<path class="fine" d="M-17 13v10h12"/>
+</g></g>
+</g>
+<!-- One continuous lap below the open journal, with cloth folds down to the hem. -->
+<path fill="#dd1e32" d="M202 435 L369 435 L393 560 Q348 569 299 567 L269 566 Q216 569 170 558 Z"/>
+<path fill="#bd1329" stroke="none" d="M209 444 H365 L388 558 Q362 563 340 562 L333 490 L312 499 L321 563 L268 562 L281 494 L223 480 Z"/>
+<path fill="#dd1e32" stroke="none" d="M220 458 L224 478 L273 493 L262 560 L211 560 Z"/>
+<path class="fine" stroke="#950e24" d="M276 502 L266 551 M306 505 L313 550 M349 493 L362 546"/>
+<path class="fine" stroke="#ff7967" d="M209 492 L196 544 M243 507 L237 546"/>
+<path d="M176 547 Q278 561 387 549" stroke="#ffb441" stroke-width="4"/>
+<!-- Gathered robe, gold-edged hood -->
+<path fill="#b21629" d="M252 310q-72 11-80 74l-20 74 55 14 71-25 80 25 69-18-26-90q-15-52-83-54Z"/>
+<path fill="#e32434" d="M223 330 178 438l42 33q70 15 154-4l36-37-54-109Z"/>
+<path class="hand" d="M267 295h40l10 26-30 41-32-44Z"/>
+<path class="ivory" d="m255 308 32 29 31-30 30 19-61 69-64-70Z"/>
+<path fill="#242027" d="m245 307 42 70 39-70 29 14-68 94-70-93Z"/>
+<path stroke="#ffde54" stroke-width="8" d="m233 321 54 77 53-78"/>
+<g class="readHead">
+ <g transform="rotate(-3 292.5 315) translate(196 66) scale(.215)" stroke="none">
+  <path fill="#fffef7" d="M462,35 384,46 296,79 225,125 157,192 96,280 46,406 32,482 29,564 43,639 69,683 85,730 100,743 103,822 111,834 122,838 134,833 140,819 182,952 224,1026 303,1103 382,1159 430,1178 497,1183 551,1169 613,1130 705,1047 740,1002 765,952 783,892 806,757 805,737 853,635 861,595 886,563 888,551 870,493 871,463 853,381 793,241 750,181 669,106 645,90 519,39Z"/>
+  <image width="900" height="1200" href="assets/profilehead.webp"/>
+ </g>
+ <g transform="rotate(-5 286 94)">
+  <path d="M196 73 203 132Q278 99 367 134L374 70Z" fill="#0b0b0d" stroke="#fff9e9" stroke-width="8"/>
+  <path d="M196 73 203 132Q278 99 367 134L374 70Z" fill="#0b0b0d"/>
+  <path d="M132 64 283 21 440 64 284 111Z" stroke="#fff9e9" stroke-width="13"/>
+  <path d="M132 64 283 21 440 64 284 111Z" fill="#171719"/>
+  <path d="m177 63 106-30 77 22" stroke="#444448" stroke-width="4"/>
+  <path d="m284 62 120 14 13 11" stroke="#ffde54" stroke-width="6"/>
+  <ellipse class="corn" cx="284" cy="62" rx="12" ry="7"/>
+  <g class="cord">
+   <path d="M417 85v65" stroke="#fff9e9" stroke-width="11"/>
+   <path d="M417 85v66" stroke="#f4a22b" stroke-width="5"/>
+   <path class="orange" d="M411 148q-9 18-11 47 18 8 34-1l-11-46Z"/>
+   <path class="fine" d="m416 163-4 27m10-25 3 23"/>
+   <circle cx="417" cy="148" r="10" class="corn"/>
+  </g>
+ </g>
+</g>
+<g class="volume">
+ <!-- Open journal with stitched spine and a hinged leaf -->
+ <path class="orange" d="M287 383Q243 354 163 356l18 114q64-4 106 18 45-23 109-18l17-114q-79-1-126 27Z"/>
+ <path class="ivory" d="M289 377q-43-33-114-33l17 112q62 0 97 21 40-21 97-21l17-112q-67-1-114 33Z"/>
+ <path d="M289 379v95" stroke-width="4"/>
+ <path d="M203 373q29 3 55 15m-51 2q26 1 49 14m-44 4 36 11m74-30q23-12 55-16m-59 33 53-16m-54 30 32-10" class="fine" stroke="#6586ba"/>
+ <g class="pageFlip">
+  <path fill="#fffef7" d="M289 377q39-39 109-38l-14 109q-55-1-95 27Z" stroke-width="3.5"/>
+  <path d="M315 386q24-15 57-20m-57 38q25-16 53-19m-51 38 42-15" stroke="#6282a9" class="fine"/>
+ </g>
+ <path class="corn" d="m252 456 16 6-3 39-8-10-10 6Z"/>
+ <g id="rsGrip">
+  <path fill="#dc192c" d="M186 353q-28 3-33 48l-9 42q15 25 43 16l16-41-15-17Z"/>
+  <path class="hand" d="M175 415q0-19 13-22 13-3 11 10l-1 5 19 3q13 2 7 12 6 8-2 14 0 11-14 11l-31-5Z"/>
+  <path d="m224 423-16-2m14 16-16-3" class="fine"/>
+  <path fill="#a50922" d="m153 401 31 5-8 49-31-8Z"/>
+  <path d="m162 410-5 31" stroke="#ffde54" stroke-width="6"/>
+ </g>
+ <g transform="translate(578 0) scale(-1 1)"><g>
+  <path fill="#dc192c" d="M186 353q-28 3-33 48l-9 42q15 25 43 16l16-41-15-17Z"/>
+  <path class="hand" d="M175 415q0-19 13-22 13-3 11 10l-1 5 19 3q13 2 7 12 6 8-2 14 0 11-14 11l-31-5Z"/>
+  <path d="m224 423-16-2m14 16-16-3" class="fine"/>
+  <path fill="#a50922" d="m153 401 31 5-8 49-31-8Z"/>
+  <path d="m162 410-5 31" stroke="#ffde54" stroke-width="6"/>
+ </g></g>
+</g>
+</g>
+</svg><span class="pf-label"><span lang="zh-CN">翻看论文</span><span lang="en">View papers</span></span><span class="pf-label" hidden><span lang="zh-CN">翻回项目</span><span lang="en">View projects</span></span></button><div class="pf-content"><div class="pf-tabs" role="group" aria-labelledby="research-title"><button type="button" aria-controls="papers-0" aria-pressed="true"><span lang="zh-CN">科研项目</span><span lang="en">Research projects</span><small>04</small></button><button type="button" aria-controls="papers-1" aria-pressed="false"><span lang="zh-CN">学术成果</span><span lang="en">Publications</span><small>03</small></button></div><div aria-live="polite"><div class="pf-list" id="papers-0"><article><time>2022.06 – 2023.05</time><div><h4><span lang="zh-CN">协同视角下城市生活垃圾分类三元合作治理机制研究</span><span lang="en">Three-party collaboration in the governance of urban household waste sorting</span></h4><p class="pf-meta"><span lang="zh-CN">主持 · 对外经济贸易大学研究生科研创新项目</span><span lang="en">Principal investigator · UIBE Graduate Research Innovation Program</span></p><p><span lang="zh-CN">独立完成选题论证、实地调研和结项工作，研究成果发表于《公关世界》。</span><span lang="en">Developed the proposal, conducted fieldwork and completed the final report independently. Published the findings in Public Relations World.</span></p></div></article><article><time>2021.09 – 2025.12</time><div><h4><span lang="zh-CN">城市垃圾分类模式优选和扩散机制研究</span><span lang="en">Selecting effective urban waste sorting models and studying how they spread</span></h4><p class="pf-meta"><span lang="zh-CN">核心参与 · 国家社会科学基金项目 · 21BGL031</span><span lang="en">Core researcher · National Social Science Fund of China · 21BGL031</span></p><p><span lang="zh-CN">负责问卷设计与数据分析。课题组调研覆盖 20 多个街道，回收有效问卷 1,000 余份，研究成果发表于《理论探讨》。</span><span lang="en">Designed the questionnaire and analyzed the data. The team collected over 1,000 valid responses across more than 20 subdistricts. The findings appeared in Theoretical Investigation.</span></p></div></article><article><time>2021.09 – 2023.11</time><div><h4><span lang="zh-CN">北京市垃圾处理中政府与企业协同治理研究</span><span lang="en">Collaboration between government and businesses in waste management in Beijing</span></h4><p class="pf-meta"><span lang="zh-CN">参与 · 北京市社会科学基金项目</span><span lang="en">Research team member · Beijing Social Science Fund</span></p><p><span lang="zh-CN">参与研究框架讨论和资料分析，撰写报告第一章。北京市社科成果要报引用了这份报告。</span><span lang="en">Helped develop the research framework, analyzed source materials and wrote the first chapter of the report. A Beijing social science policy brief cited the report.</span></p></div></article><article><time>2024.11 – 2027.11</time><div><h4><span lang="zh-CN">绿色科技驱动降碳、减污、扩绿、增长协同推进的机制与模式研究</span><span lang="en">How green technology can reduce carbon emissions and pollution, expand green spaces and support economic growth</span></h4><p class="pf-meta"><span lang="zh-CN">参与 · 对外经济贸易大学专项项目</span><span lang="en">Research team member · UIBE Special Research Project</span></p><p><span lang="zh-CN">梳理文献、政策资料和研究框架，参与分析绿色科技如何同时推动这四项目标。</span><span lang="en">I review the literature, collect policy documents and contribute to the team’s analysis of how green technologies can advance all four goals together.</span></p></div></article></div><div class="pf-list" id="papers-1" hidden><article><time>2025</time><div><h4><span lang="zh-CN">WSR理论视域下社区生活垃圾分类效果提升路径——基于16个社区的模糊集定性比较分析</span><span lang="en">Improving household waste sorting through the WSR framework: A fuzzy-set qualitative comparative analysis of 16 communities</span></h4><p class="pf-meta"><span lang="zh-CN">《理论探讨》· 第 1 期 · 104–115 页 · CSSCI</span><span lang="en">Theoretical Investigation · Issue 1 · pp. 104–115 · CSSCI · In Chinese</span></p></div></article><article><time>2025</time><div><h4><span lang="zh-CN">Does cybersecurity regulation promote digital transformation? Evidence from the Cyber Security Law in China</span><span lang="en">Does cybersecurity regulation promote digital transformation? Evidence from the Cyber Security Law in China</span></h4><p class="pf-meta"><span lang="zh-CN">Finance Research Letters · 第 76 卷 · 107041 · SSCI</span><span lang="en">Finance Research Letters · Vol. 76 · Article 107041 · SSCI</span></p></div></article><article><time>2024</time><div><h4><span lang="zh-CN">协同视角下城市生活垃圾分类三元合作治理机制</span><span lang="en">Three-party collaboration in managing urban household waste sorting</span></h4><p class="pf-meta"><span lang="zh-CN">《公关世界》· 第 3 期 · 169–171 页</span><span lang="en">Public Relations World · Issue 3 · pp. 169–171 · In Chinese</span></p></div></article></div></div></div></div><div class="pf-links"><a href="#experience">← <span lang="zh-CN">实践经历</span><span lang="en">Experience</span></a><a href="#honors"><span lang="zh-CN">所获荣誉</span><span lang="en">Honors</span> →</a></div></section>
 <section class="chapter field" id="go">
 <div class="kicker">01　/　<span lang="zh-CN">工作能力</span><span lang="en">Professional skills</span></div>
 <div class="spread">
@@ -673,7 +1190,7 @@ footer>p{margin:25px 0;font-size:clamp(16px,1.4vw,25px);line-height:1.65}
 <h3><span lang="zh-CN">从日常任务到可复用的工具</span><span lang="en">Turning recurring tasks into reusable tools</span></h3>
 <p><span lang="zh-CN">使用 Codex 和 Claude Code 搭建自动化工作流，应用于研究写作、简历优化与求职投递。</span><span lang="en">Built automated workflows with Codex and Claude Code for research writing, tailoring CVs and managing job applications.</span></p>
 <div class="notes"><h3><span lang="zh-CN">代表作品 · 这个中英双语网站</span><span lang="en">Featured project · This bilingual website</span></h3>
-<p><span lang="zh-CN">借助 AI 设计页面、编写交互代码，实现中英文切换、影音浏览和双语简历下载。</span><span lang="en">Designed and built this site with AI coding tools, including language switching, an interactive media gallery and downloadable CVs in Chinese and English.</span></p></div>
+<p><span lang="zh-CN">借助 AI 设计页面、编写交互代码，实现中英文切换、影音浏览和私密留言。</span><span lang="en">Designed and built this site with AI coding tools, including language switching, an interactive media gallery and a private contact form.</span></p></div>
 </div>
 <div class="lab reveal">
 <div class="labtop"><strong><span lang="zh-CN">同一段经历，不同的岗位重点</span><span lang="en">One experience, two roles</span></strong><span>✳</span></div>
@@ -744,7 +1261,7 @@ footer>p{margin:25px 0;font-size:clamp(16px,1.4vw,25px);line-height:1.65}
 <div class="contact"><a href="mailto:cynthialau163@163.com">cynthialau163@163.com <svg viewBox="0 0 32 32" aria-hidden="true"><use href="#arrow"/></svg></a>
 <a class="pill" id="send" href="mailto:cynthialau163@163.com"><span lang="zh-CN">写邮件</span><span lang="en">Write an email</span><svg viewBox="0 0 32 32"><path fill="currentColor" d="M1 12 31 2 21 31 15 19 26 7 12 17Z"/></svg></a>
 <button id="copy" aria-live="polite"><span lang="zh-CN">复制邮箱</span><span lang="en">Copy email address</span></button>
-<button class="pill cv-request" type="button" data-open-message><span lang="zh-CN">联系我获取简历</span><span lang="en">Request CV by email</span><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#arrow"/></svg></button></div>
+<button class="pill cv-request" type="button" data-open-message><span lang="zh-CN">联系我获取简历</span><span lang="en">Request my CV</span><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#arrow"/></svg></button></div>
 <div class="sign"><b>Cynthialau</b><button id="replay">✳　<span lang="zh-CN">重看星空</span><span lang="en">Replay intro</span></button><span><span lang="zh-CN">过好当下，顺势而为。</span><span lang="en">Live in the moment. Go with the flow.</span></span></div></footer>
 <audio loop id="score" preload="none" src="assets/icarus.m4a" data-mp3="assets/icarus.mp3"></audio>
 <audio loop id="song" preload="none" src="assets/letter.m4a" data-mp3="assets/letter.mp3"></audio>
@@ -799,6 +1316,7 @@ function updateNav(){
  let active=''
  for(const el of all('main>section,footer'))if(el.getBoundingClientRect().top<innerHeight*.36)active='#'+el.id
  if(['#build','#explain'].includes(active))active='#go'
+ if(['#honors','#experience','#research'].includes(active))active='#about'
  if(active==='#photos')active='#play'
  if(scrollY+innerHeight>=document.body.scrollHeight-3)active='#contact'
  for(const a of all('nav a')){
@@ -1185,4 +1703,42 @@ $('#message-close').onclick=()=>message.close()
 message.onclick=e=>{if(e.target===message)message.close()}
 messageForm.onsubmit=async e=>{ e.preventDefault(); const submit=messageForm.querySelector('.message-submit'); submit.disabled=true; messageStatus.hidden=true; try{ const data=new URLSearchParams(new FormData(messageForm)); const crossSite=location.hostname.endsWith('github.io'); const response=await fetch(messageForm.action,{method:'POST',mode:crossSite?'no-cors':'same-origin',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:data.toString()}); if(response.type!=='opaque'&&!response.ok)throw Error('submission failed'); messageForm.reset(); messageStatus.textContent=tr('已收到留言，我会尽快回复。','Message received. I will reply soon.'); messageStatus.className='message-status success' }catch{ messageStatus.textContent=tr('发送失败，请检查网络后再试，已保留填写内容。','Could not send. Please check your connection and try again. Your message is still here.'); messageStatus.className='message-status error' }finally{ messageStatus.hidden=false; submit.disabled=false } }
 
+
+// Static bilingual markup keeps each open group and the selected list across language switches.
+;(()=>{
+ const drawings=all('.pf-art')
+ const buttons=all('.pf-tabs button')
+ const lists=buttons.map(btn=>document.getElementById(btn.getAttribute('aria-controls')))
+ const scholar=$('#research .pf-art')
+ const updateMotion=()=>drawings.forEach(btn=>{btn.disabled=motion.matches&&btn!==scholar})
+ motion.addEventListener('change',updateMotion)
+ updateMotion()
+ if('IntersectionObserver' in window){
+  const visibility=new IntersectionObserver(items=>{
+   for(const item of items)item.target.classList.toggle('pf-idle',!item.isIntersecting)
+  },{rootMargin:'60px'})
+  drawings.forEach(btn=>visibility.observe(btn))
+ }
+ function replay(btn){
+  if(motion.matches||!btn.getAnimations)return
+  const animations=btn.getAnimations({subtree:true})
+  clearTimeout(btn.resetSpeed)
+  for(const a of animations){a.currentTime=0;a.playbackRate=btn===scholar?3.2:2.35;a.play()}
+  btn.resetSpeed=setTimeout(()=>animations.forEach(a=>a.playbackRate=1),btn===scholar?1100:1380)
+ }
+ function select(index){
+  if(!lists[index].hidden)return
+  buttons.forEach((btn,i)=>{
+   btn.setAttribute('aria-pressed',String(i===index))
+   lists[i].hidden=i!==index
+  })
+  scholar.querySelectorAll('.pf-label').forEach((label,i)=>label.hidden=i!==index)
+  replay(scholar)
+  const box=$('.pf-tabs').getBoundingClientRect()
+  if(box.top<header.offsetHeight||box.bottom>innerHeight)
+    $('.pf-tabs').scrollIntoView({block:'start',behavior:motion.matches?'instant':'smooth'})
+ }
+ buttons.forEach((btn,i)=>btn.addEventListener('click',()=>select(i)))
+ drawings.forEach(btn=>btn.addEventListener('click',()=>btn===scholar?select(lists[0].hidden?0:1):replay(btn)))
+})()
 </script></body></html>
